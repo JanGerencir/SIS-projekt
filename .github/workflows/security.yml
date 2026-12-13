@@ -1,0 +1,263 @@
+# Sigurnosne provjere (Z-20, arhitektura.md poglavlje 5).
+# Gitleaks, Semgrep, Bandit i pytest rade usporedno; SonarQube čeka pytest zbog pokrivenosti,
+# Trivy gradi sliku, a ZAP pokreće portal (docker compose) i skenira ga.
+# Izvještaji svih alata spremaju se kao artefakti, i kad korak padne.
+name: Sigurnosne provjere
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks:v8.30.1
+  SEMGREP_IMAGE: semgrep/semgrep:1.188.0
+  # Bandit nema oznake verzija na GHCR-u, pa je slika fiksirana po digestu (bandit 1.9.4)
+  BANDIT_IMAGE: ghcr.io/pycqa/bandit/bandit@sha256:aa842134352f256ccbf7718bf12262af09b12c0f3cef0999eea66d0f58bff42b
+  TRIVY_IMAGE: aquasec/trivy:0.77.0
+  ZAP_IMAGE: ghcr.io/zaproxy/zaproxy:2.17.1
+
+jobs:
+  gitleaks:
+    name: Gitleaks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0                  # cijela povijest Gita
+          persist-credentials: false
+      - name: Gitleaks (cijela povijest)
+        run: |
+          mkdir -p reports/gitleaks
+          docker run --rm -v "$PWD:/repo" -w /repo \
+            -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0='*' \
+            "$GITLEAKS_IMAGE" git /repo --no-banner --redact --exit-code 1 \
+            --report-format json --report-path reports/gitleaks/gitleaks.json
+      - name: Izvještaj
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gitleaks
+          path: reports/gitleaks/
+          if-no-files-found: warn
+
+  semgrep:
+    name: Semgrep
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Semgrep (Python, Flask, OWASP Top 10, tajne)
+        run: |
+          mkdir -p reports/semgrep
+          docker run --rm -v "$PWD:/src" -w /src "$SEMGREP_IMAGE" semgrep scan \
+            --config p/python --config p/flask --config p/owasp-top-ten --config p/secrets \
+            --metrics=off --exclude reports \
+            --json --output reports/semgrep/semgrep.json \
+            --sarif-output=reports/semgrep/semgrep.sarif \
+            --text-output=reports/semgrep/semgrep.txt
+      - name: Security gate (nalaz razine ERROR)
+        run: python3 scripts/ci/gate.py semgrep reports/semgrep/semgrep.json
+      - name: Izvještaj
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: semgrep
+          path: reports/semgrep/
+
+  bandit:
+    name: Bandit
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Bandit
+        run: |
+          mkdir -p reports/bandit
+          docker run --rm -v "$PWD:/src" -w /src "$BANDIT_IMAGE" \
+            -r . -x ./tests,./reports,./.git -f json -o reports/bandit/bandit.json --exit-zero
+          docker run --rm -v "$PWD:/src" -w /src "$BANDIT_IMAGE" \
+            -r . -x ./tests,./reports,./.git -f txt -o reports/bandit/bandit.txt --exit-zero
+      - name: Security gate (nalaz visoke ozbiljnosti)
+        run: python3 scripts/ci/gate.py bandit reports/bandit/bandit.json
+      - name: Izvještaj
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bandit
+          path: reports/bandit/
+
+  pytest:
+    name: pytest
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:18.7-alpine
+        env:
+          POSTGRES_DB: portal_test
+          POSTGRES_USER: portal_test
+          POSTGRES_PASSWORD: portal_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U portal_test -d portal_test"
+          --health-interval 2s --health-retries 30
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://portal_test:portal_test@localhost:5432/portal_test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13.18"
+      - name: Ovisnosti
+        run: pip install --disable-pip-version-check -r requirements-dev.txt
+      - name: Testovi
+        run: |
+          mkdir -p reports/pytest
+          python -m pytest --junitxml=reports/pytest/junit.xml \
+            --cov=app --cov=monitor --cov-report=xml:reports/pytest/coverage.xml --cov-report=term
+      - name: Izvještaj
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pytest
+          path: reports/pytest/
+
+  sonarqube:
+    name: SonarQube
+    runs-on: ubuntu-24.04
+    needs: pytest
+    if: ${{ !cancelled() }}                # analiza i kad testovi padnu
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0                  # SonarQube treba povijest za "new code"
+          persist-credentials: false
+      - name: Pokrivenost iz pytesta
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: pytest
+          path: reports/pytest/
+      - name: SonarQube Cloud
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.qualitygate.wait=true
+            -Dsonar.qualitygate.timeout=300
+      - name: Nalazi (Quality Gate i problemi)
+        if: always()
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          mkdir -p reports/sonarqube
+          key=JanGerencir_SIS-projekt
+          api=https://sonarcloud.io/api
+          if [ -n "${GITHUB_HEAD_REF:-}" ]; then sel="pullRequest=${{ github.event.pull_request.number }}"; else sel="branch=${GITHUB_REF_NAME}"; fi
+          curl -sf -u "$SONAR_TOKEN:" "$api/qualitygates/project_status?projectKey=$key&$sel" \
+            -o reports/sonarqube/quality-gate.json || true
+          curl -sf -u "$SONAR_TOKEN:" "$api/issues/search?componentKeys=$key&$sel&ps=500" \
+            -o reports/sonarqube/issues.json || true
+          curl -sf -u "$SONAR_TOKEN:" "$api/hotspots/search?projectKey=$key&$sel&ps=500" \
+            -o reports/sonarqube/hotspots.json || true
+      - name: Izvještaj
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sonarqube
+          path: reports/sonarqube/
+          if-no-files-found: warn
+
+  trivy:
+    name: Trivy
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Izgradnja slike
+        run: docker build -t sis-projekt-app:ci .
+      - name: Izvještaji (svi nalazi, sve ozbiljnosti)
+        run: |
+          mkdir -p reports/trivy
+          trivy() { docker run --rm -v trivy-cache:/root/.cache/ -v "$PWD:/src" -w /src \
+                      -v /var/run/docker.sock:/var/run/docker.sock "$TRIVY_IMAGE" "$@"; }
+          trivy fs --scanners vuln --format json -o reports/trivy/trivy-ovisnosti.json /src
+          trivy fs --scanners vuln --format table -o reports/trivy/trivy-ovisnosti.txt /src
+          trivy image --format json -o reports/trivy/trivy-slika.json sis-projekt-app:ci
+          trivy image --format table -o reports/trivy/trivy-slika.txt sis-projekt-app:ci
+          trivy config --format json -o reports/trivy/trivy-dockerfile.json /src
+          trivy config --format table -o reports/trivy/trivy-dockerfile.txt /src
+      - name: Security gate (CRITICAL ili HIGH)
+        run: |
+          trivy() { docker run --rm -v trivy-cache:/root/.cache/ -v "$PWD:/src" -w /src \
+                      -v /var/run/docker.sock:/var/run/docker.sock "$TRIVY_IMAGE" "$@"; }
+          status=0
+          echo "::group::Ovisnosti"
+          trivy fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 /src || status=1
+          echo "::endgroup::"
+          echo "::group::Slika (samo ranjivosti s dostupnim popravkom)"
+          trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 sis-projekt-app:ci || status=1
+          echo "::endgroup::"
+          echo "::group::Dockerfile"
+          trivy config --severity HIGH,CRITICAL --exit-code 1 /src || status=1
+          echo "::endgroup::"
+          exit $status
+      - name: Izvještaj
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: trivy
+          path: reports/trivy/
+
+  zap:
+    name: ZAP baseline
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Pokretanje portala (docker compose)
+        run: |
+          ./scripts/generate-env.sh
+          ./scripts/generate-cert.sh
+          docker compose up -d --build --wait --wait-timeout 180
+          for _ in $(seq 30); do
+            curl -skf -o /dev/null https://127.0.0.1:8443/prijava && break
+            sleep 2
+          done
+          curl -skf -o /dev/null https://127.0.0.1:8443/prijava
+      - name: ZAP baseline (pasivno skeniranje)
+        run: |
+          mkdir -p reports/zap
+          chmod 777 reports/zap
+          docker run --rm --network host -v "$PWD/reports/zap:/zap/wrk:rw" "$ZAP_IMAGE" \
+            zap-baseline.py -t https://127.0.0.1:8443/ -I \
+            -J zap-baseline.json -r zap-baseline.html -w zap-baseline.md
+      - name: Security gate (upozorenje razine High)
+        run: python3 scripts/ci/gate.py zap reports/zap/zap-baseline.json
+      - name: Logovi portala
+        if: always()
+        run: docker compose logs --no-color > reports/zap/docker-compose.txt 2>&1 || true
+      - name: Izvještaj
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: zap
+          path: reports/zap/
+      - name: Gašenje portala
+        if: always()
+        run: docker compose down -v

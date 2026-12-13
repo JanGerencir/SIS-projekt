@@ -5,7 +5,7 @@ from logging.handlers import RotatingFileHandler
 from urllib.parse import quote
 
 from flask import Flask, redirect, render_template, url_for
-from flask_login import LoginManager
+from flask_login import LoginManager, login_required
 from flask_sqlalchemy import SQLAlchemy
 from flask_wtf import FlaskForm
 from flask_wtf.csrf import CSRFProtect
@@ -69,12 +69,13 @@ def create_app(overrides=None):
     register_cli(app)
 
     @app.get("/")
+    @login_required
     def index():
         return redirect(url_for("projects.index"))
 
     @app.context_processor
     def inject_action_form():
-        return {"action_form": ActionForm()}
+        return {"action_form": ActionForm(formdata=None)}   # samo za CSRF token, ne čita zahtjev
 
     def generic_error(error):
         code = getattr(error, "code", 500) or 500

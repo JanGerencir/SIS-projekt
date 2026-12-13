@@ -1,0 +1,34 @@
+# Dependabot (Z-22): pull requestovi s nadogradnjama prolaze isti pipeline.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3             # nove verzije čekaju 3 dana (sigurnosna ažuriranja ne čekaju)
+    open-pull-requests-limit: 10
+
+  - package-ecosystem: docker
+    directories:
+      - /
+      - /monitor
+      - /tests
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3             # nove verzije čekaju 3 dana (sigurnosna ažuriranja ne čekaju)
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3             # nove verzije čekaju 3 dana (sigurnosna ažuriranja ne čekaju)
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3             # nove verzije čekaju 3 dana (sigurnosna ažuriranja ne čekaju)
