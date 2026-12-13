@@ -4,7 +4,7 @@ name: sis-projekt-test
 
 services:
   test-db:
-    image: postgres:18.7-alpine
+    image: postgres:19.0-alpine
     environment:
       POSTGRES_DB: portal_test
       POSTGRES_USER: portal_test
