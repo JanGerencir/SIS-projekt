@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }} – TechNova portal{% endblock %}
+{% block content %}
+<h1>{{ project.name }}</h1>
+<p class="meta">Klijent: {{ project.client.username }} · Voditelj: {{ project.manager.username if project.manager else '–' }}</p>
+{# NAMJERNA GREŠKA 2 (v1): opis projekta prikazuje se bez escapiranja #}
+<div class="description">{{ project.description|safe }}</div>
+
+{% if can_edit or can_delete %}
+<div class="actions">
+  {% if can_edit %}<a class="button" href="{{ url_for('projects.edit', project_id=project.id) }}">Uredi</a>{% endif %}
+  {% if can_delete %}
+  <form class="inline" method="post" action="{{ url_for('projects.delete', project_id=project.id) }}">
+    {{ action_form.hidden_tag() }}
+    <button type="submit" class="danger">Obriši projekt</button>
+  </form>
+  {% endif %}
+</div>
+{% endif %}
+
+<h2>Dokumenti</h2>
+{% if project.documents %}
+<table>
+  <thead><tr><th>ID</th><th>Naziv</th><th>Veličina</th><th>Učitao</th><th></th></tr></thead>
+  <tbody>
+  {% for d in project.documents %}
+    <tr>
+      <td>{{ d.id }}</td>
+      <td><a href="{{ url_for('documents.download', doc_id=d.id) }}">{{ d.original_name }}</a></td>
+      <td>{{ (d.size / 1024)|round(1) }} KB</td>
+      <td>{{ d.uploader.username }}</td>
+      <td>
+        {% if can_edit %}
+        <form class="inline" method="post" action="{{ url_for('documents.delete', doc_id=d.id) }}">
+          {{ action_form.hidden_tag() }}
+          <button type="submit" class="danger">Obriši</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Nema dokumenata.</p>
+{% endif %}
+
+<h2>Učitaj ugovor</h2>
+<form method="post" enctype="multipart/form-data" action="{{ url_for('documents.upload', project_id=project.id) }}" class="card">
+  {{ upload_form.hidden_tag() }}
+  <label>{{ upload_form.file.label.text }} {{ upload_form.file(accept="application/pdf,.pdf") }}</label>
+  <button type="submit">Učitaj</button>
+</form>
+{% endblock %}

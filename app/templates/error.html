@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Greška {{ code }} – TechNova portal{% endblock %}
+{% block content %}
+<h1>Greška {{ code }}</h1>
+<p>{{ {400: 'Neispravan zahtjev.', 403: 'Nemate pravo pristupa.', 404: 'Stranica nije pronađena.',
+       413: 'Datoteka je prevelika (najviše 5 MB).', 429: 'Previše zahtjeva. Pokušajte kasnije.'
+      }.get(code, 'Došlo je do greške. Pokušajte ponovno.') }}</p>
+<p><a href="{{ url_for('projects.index') }}">Natrag na projekte</a></p>
+{% endblock %}

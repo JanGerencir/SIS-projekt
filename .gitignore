@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+.claude/
+
+# SIS-projekt: tajne, certifikati i ključevi (Z-06)
+.env
+nginx/certs/
+*.pem
+*.key
+*.crt
+*.p12
+# izvještaji alata se čuvaju u Gitu, uključujući alerts.log
+!reports/**/*.log

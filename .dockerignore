@@ -1,0 +1,14 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+nginx
+db
+monitor
+tests
+reports
+scripts
+**/__pycache__
+**/*.pyc
+.claude

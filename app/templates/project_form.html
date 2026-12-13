@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Uredi projekt' if project else 'Novi projekt' }} – TechNova portal{% endblock %}
+{% block content %}
+<h1>{{ 'Uredi projekt' if project else 'Novi projekt' }}</h1>
+<form method="post" class="card">
+  {{ form.hidden_tag() }}
+  {% for field in (form.name, form.description, form.client_id, form.manager_id) %}
+  <label>{{ field.label.text }}
+    {% if field.name == 'name' %}{{ field(maxlength=200) }}
+    {% elif field.name == 'description' %}{{ field(maxlength=5000, rows=6) }}
+    {% else %}{{ field() }}{% endif %}
+  </label>
+  {% for e in field.errors %}<p class="error">{{ e }}</p>{% endfor %}
+  {% endfor %}
+  <button type="submit">Spremi</button>
+</form>
+{% endblock %}

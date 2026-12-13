@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Korisnici – TechNova portal{% endblock %}
+{% block content %}
+<h1>Korisnici</h1>
+<p><a class="button" href="{{ url_for('admin.create_user') }}">Novi korisnik</a></p>
+<table>
+  <thead><tr><th>ID</th><th>Korisničko ime</th><th>Uloga</th><th>Aktivan</th><th></th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>{{ u.id }}</td>
+      <td>{{ u.username }}</td>
+      <td>{{ u.role }}</td>
+      <td>{{ 'da' if u.is_active else 'ne' }}</td>
+      <td><a href="{{ url_for('admin.edit_user', user_id=u.id) }}">Uredi</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

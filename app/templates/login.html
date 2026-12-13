@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Prijava – TechNova portal{% endblock %}
+{% block content %}
+<h1>Prijava</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" action="{{ url_for('auth.login') }}" class="card">
+  {{ form.hidden_tag() }}
+  <label>{{ form.username.label.text }} {{ form.username(maxlength=50, autocomplete="username") }}</label>
+  <label>{{ form.password.label.text }} {{ form.password(maxlength=128, autocomplete="current-password") }}</label>
+  <button type="submit">Prijavi se</button>
+</form>
+{% endblock %}

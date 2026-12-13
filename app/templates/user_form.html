@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Uredi korisnika' if user else 'Novi korisnik' }} – TechNova portal{% endblock %}
+{% block content %}
+<h1>{{ ('Uredi korisnika ' ~ user.username) if user else 'Novi korisnik' }}</h1>
+<form method="post" class="card">
+  {{ form.hidden_tag() }}
+  {% for field in form if field.name != 'csrf_token' %}
+  <label>{{ field.label.text }}
+    {% if field.type == 'PasswordField' %}{{ field(maxlength=128, autocomplete="new-password") }}
+    {% elif field.name == 'username' %}{{ field(maxlength=50) }}
+    {% else %}{{ field() }}{% endif %}
+  </label>
+  {% for e in field.errors %}<p class="error">{{ e }}</p>{% endfor %}
+  {% endfor %}
+  <button type="submit">Spremi</button>
+</form>
+{% endblock %}

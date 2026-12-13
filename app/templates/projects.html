@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Projekti – TechNova portal{% endblock %}
+{% block content %}
+<h1>Projekti</h1>
+{% if projects %}
+<table>
+  <thead><tr><th>ID</th><th>Naziv</th><th>Klijent</th><th>Voditelj</th></tr></thead>
+  <tbody>
+  {% for p in projects %}
+    <tr>
+      <td>{{ p.id }}</td>
+      <td><a href="{{ url_for('projects.detail', project_id=p.id) }}">{{ p.name }}</a></td>
+      <td>{{ p.client.username }}</td>
+      <td>{{ p.manager.username if p.manager else '–' }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Nema projekata.</p>
+{% endif %}
+{% endblock %}
