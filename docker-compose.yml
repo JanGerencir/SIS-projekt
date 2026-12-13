@@ -2,7 +2,7 @@ name: sis-projekt
 
 services:
   nginx:
-    image: nginx:1.30.9-alpine
+    image: nginx:1.31.0-alpine
     restart: unless-stopped
     ports:
       # objavljeno samo na ovom računalu (127.0.0.1)
