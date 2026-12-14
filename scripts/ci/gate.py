@@ -7,6 +7,9 @@
 import json
 import sys
 from collections import Counter
+from pathlib import Path
+
+REPORTS_DIR = Path("reports").resolve()
 
 
 SEMGREP_BLOCKING = {"ERROR", "HIGH", "CRITICAL"}
@@ -37,10 +40,14 @@ def zap(report):
 
 
 def main():
-    tool, path = sys.argv[1], sys.argv[2]
-    with open(path, encoding="utf-8") as f:
-        report = json.load(f)
-    counts, blocking = {"semgrep": semgrep, "bandit": bandit, "zap": zap}[tool](report)
+    tools = {"semgrep": semgrep, "bandit": bandit, "zap": zap}
+    tool = sys.argv[1]
+    path = Path(sys.argv[2]).resolve()
+    if tool not in tools or not path.is_relative_to(REPORTS_DIR):
+        print("upotreba: gate.py semgrep|bandit|zap reports/<izvještaj>.json")
+        return 2
+    report = json.loads(path.read_text(encoding="utf-8"))
+    counts, blocking = tools[tool](report)
     print(f"{tool}: nalazi po ozbiljnosti: {dict(counts) or 'nema'}")
     for item in blocking:
         print(f"  BLOKIRA: {item}")

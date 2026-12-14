@@ -3,7 +3,8 @@
 {% block content %}
 <h1>Pretraga projekata</h1>
 <form method="get" action="{{ url_for('projects.search') }}" class="card">
-  <label>Naziv ili opis <input type="search" name="q" maxlength="100" required></label>
+  <label for="q">Naziv ili opis</label>
+  <input type="search" id="q" name="q" maxlength="100" required>
   <button type="submit">Traži</button>
 </form>
 {% if q is not none %}

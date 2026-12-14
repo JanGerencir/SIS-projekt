@@ -18,7 +18,8 @@ from datetime import datetime, timedelta, timezone
 
 LOG_FILE = os.environ.get("SECURITY_LOG", "/var/log/portal/security.log")
 ALERT_FILE = os.environ.get("ALERT_LOG", "/var/log/alerts/alerts.log")
-HEARTBEAT_FILE = os.environ.get("HEARTBEAT_FILE", "/tmp/monitor.heartbeat")
+# privatni tmpfs kontejnera nadzora (read_only korijen), nije dijeljeni /tmp
+HEARTBEAT_FILE = os.environ.get("HEARTBEAT_FILE", "/tmp/monitor.heartbeat")  # nosec B108
 POLL_SECONDS = 1.0
 COOLDOWN = timedelta(minutes=5)
 

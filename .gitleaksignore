@@ -11,7 +11,11 @@ d2554fbd9a5a55ffd0e14b231d3ba8db50d9a4a0:tests/test_config.py:generic-api-key:29
 d2554fbd9a5a55ffd0e14b231d3ba8db50d9a4a0:tests/test_input_output.py:generic-api-key:101
 d2554fbd9a5a55ffd0e14b231d3ba8db50d9a4a0:tests/test_logging.py:generic-api-key:24
 
-# Lažno pozitivni: curl -u "$SONAR_TOKEN:" u workflowu; token je GitHub secret, ne vrijednost.
+# Lažno pozitivni: osnovna autentifikacija curla s varijablom SONAR_TOKEN u workflowu; token je
+# GitHub secret, u kodu je samo ime varijable. Workflow sada koristi zaglavlje Authorization.
 d2554fbd9a5a55ffd0e14b231d3ba8db50d9a4a0:.github/workflows/security.yml:curl-auth-user:170
 d2554fbd9a5a55ffd0e14b231d3ba8db50d9a4a0:.github/workflows/security.yml:curl-auth-user:172
 d2554fbd9a5a55ffd0e14b231d3ba8db50d9a4a0:.github/workflows/security.yml:curl-auth-user:174
+
+# Lažno pozitivan: prethodna verzija gornjeg komentara citirala je isti curl obrazac.
+6b9a6313fe5a1165c25c378e33aa742bda6bf237:.gitleaksignore:curl-auth-user:14

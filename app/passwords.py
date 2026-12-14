@@ -4,7 +4,8 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 MIN_LENGTH = 12
 MAX_LENGTH = 128
-PASSWORD_METHOD = "scrypt:32768:8:3"                 # N=2^15, r=8, p=3 (OWASP)
+# naziv algoritma za werkzeug (scrypt, N=2^15, r=8, p=3 prema OWASP-u), ne lozinka
+PASSWORD_METHOD = "scrypt:32768:8:3"  # nosec B105
 
 _COMMON_FILE = Path(__file__).with_name("common_passwords.txt")
 COMMON_PASSWORDS = frozenset(

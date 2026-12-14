@@ -6,7 +6,6 @@ import collections
 import json
 import re
 import sys
-import xml.etree.ElementTree as ET
 from pathlib import Path
 
 VER = sys.argv[1]
@@ -54,9 +53,10 @@ if dep := load("dependabot/alerts.json"):
     add("Dependabot", "otvoreni alerti (jedinstveni)", collections.Counter(unique.values()))
 junit = D / "pytest" / "junit.xml"
 if junit.exists():
-    suite = ET.parse(junit).getroot()
-    suite = suite if suite.tag == "testsuite" else suite.find("testsuite")
-    total, failed = int(suite.get("tests")), int(suite.get("failures")) + int(suite.get("errors"))
+    # samo brojevi iz zaglavlja <testsuite ...>, bez XML parsera
+    head = re.search(r"<testsuite\b[^>]*>", junit.read_text(encoding="utf-8")).group(0)
+    attr = {k: int(v) for k, v in re.findall(r'\b(tests|failures|errors)="(\d+)"', head)}
+    total, failed = attr["tests"], attr["failures"] + attr["errors"]
     add("pytest", "testovi", collections.Counter({"pao": failed, "prošao": total - failed}))
 napadi = D / "napadi" / "sve.txt"
 if napadi.exists():

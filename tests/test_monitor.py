@@ -66,3 +66,37 @@ def test_pratitelj_logova_nakon_rotacije(tmp_path):
     log.write_text(json.dumps(ev("upload_rejected")) + "\n")
     lines = f.read_lines()
     assert [json.loads(line)["event"] for line in lines] == ["upload_rejected"]
+
+
+def test_alarm_se_zapisuje_u_datoteku_i_na_stdout(tmp_path, capsys):
+    out = tmp_path / "alerts.log"
+    [alert] = run([ev("upload_rejected", 0, ip="192.0.2.9")])
+    monitor.emit(alert, str(out))
+    assert json.loads(out.read_text())["rule"] == "c"
+    assert capsys.readouterr().out.startswith("ALARM ")
+
+
+def test_heartbeat_za_healthcheck(tmp_path, monkeypatch):
+    beat = tmp_path / "hb"
+    monkeypatch.setattr(monitor, "HEARTBEAT_FILE", str(beat))
+    monitor.heartbeat()
+    assert beat.read_text().endswith("+00:00")
+
+
+def test_neispravno_vrijeme_dogadaja_ne_rusi_nadzor():
+    assert monitor.parse_ts("nije-vrijeme").tzinfo is not None
+    assert monitor.parse_ts("2026-01-01T12:00:00").tzinfo is not None
+
+
+def test_pratitelj_ceka_datoteku_i_nedovrsen_redak(tmp_path):
+    log = tmp_path / "security.log"
+    f = monitor.LogFollower(str(log))
+    assert f.read_lines() == []                                       # datoteka još ne postoji
+    log.write_text("")
+    assert f.read_lines() == []
+    with open(log, "a") as out:
+        out.write('{"event": "login_')                                  # nedovršen redak
+    assert f.read_lines() == []
+    with open(log, "a") as out:
+        out.write('failed"}\n')
+    assert f.read_lines() == ['{"event": "login_failed"}']

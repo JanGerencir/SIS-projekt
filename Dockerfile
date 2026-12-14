@@ -19,8 +19,9 @@ RUN groupadd --system portal \
  && chown portal:portal /data/uploads /var/log/portal
 
 COPY requirements.txt .
-# pip nije potreban u radu aplikacije, pa se nakon instalacije uklanja (Z-19)
-RUN pip install --no-cache-dir -r requirements.txt \
+# samo wheelovi s provjerenim hashevima iz requirements.txt; pip se nakon instalacije
+# uklanja jer nije potreban u radu aplikacije (Z-19)
+RUN pip install --no-cache-dir --only-binary :all: --require-hashes -r requirements.txt \
  && pip uninstall -y pip
 
 COPY app ./app

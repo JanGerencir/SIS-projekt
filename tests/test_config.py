@@ -67,13 +67,16 @@ def test_pokretanje_gunicornom_bez_debug_nacina():
 
 # Z-19 -----------------------------------------------------------------------
 
-def test_sve_ovisnosti_imaju_fiksnu_verziju():
+def test_sve_ovisnosti_imaju_fiksnu_verziju_i_hash():
     for name in ("requirements.txt", "requirements-dev.txt"):
-        for line in (ROOT / name).read_text(encoding="utf-8").splitlines():
-            line = line.strip()
-            if not line or line.startswith("#") or line.startswith("-r "):
-                continue
-            assert re.fullmatch(r"[A-Za-z0-9_.\[\]-]+==[0-9][0-9A-Za-z.]*", line), line
+        text = (ROOT / name).read_text(encoding="utf-8")
+        # zahtjev = redak paketa i njegovi nastavci (\), bez komentara
+        reqs = re.split(r"\n(?=[A-Za-z])", re.sub(r"(?m)^\s*#.*\n?", "", text).strip())
+        assert len(reqs) > 5, name
+        for req in reqs:
+            first = req.splitlines()[0].rstrip(" \\")
+            assert re.fullmatch(r"[A-Za-z0-9_.\[\]-]+==[0-9][0-9A-Za-z.]*", first), first
+            assert "--hash=sha256:" in req, f"{name}: {first} nema hash"
 
 
 def test_osnovna_slika_s_fiksnom_oznakom():

@@ -17,7 +17,9 @@ def test_lozinka_se_hashira_scryptom_s_parametrima_owasp():
 
 
 def test_isti_password_daje_razlicit_hash_zbog_soli():
-    assert hash_password("Neka-dobra-lozinka-1") != hash_password("Neka-dobra-lozinka-1")
+    prvi = hash_password("Neka-dobra-lozinka-1")
+    drugi = hash_password("Neka-dobra-lozinka-1")
+    assert prvi != drugi
 
 
 def test_provjera_lozinke():

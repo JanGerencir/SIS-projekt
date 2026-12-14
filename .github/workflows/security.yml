@@ -121,7 +121,9 @@ jobs:
         with:
           python-version: "3.13.18"
       - name: Ovisnosti
-        run: pip install --disable-pip-version-check -r requirements-dev.txt
+        run: |
+          pip install --disable-pip-version-check --only-binary :all: --require-hashes \
+            -r requirements-dev.txt
       - name: Testovi
         run: |
           mkdir -p reports/pytest
@@ -167,11 +169,11 @@ jobs:
           key=JanGerencir_SIS-projekt
           api=https://sonarcloud.io/api
           if [ -n "${GITHUB_HEAD_REF:-}" ]; then sel="pullRequest=${{ github.event.pull_request.number }}"; else sel="branch=${GITHUB_REF_NAME}"; fi
-          curl -sf -u "$SONAR_TOKEN:" "$api/qualitygates/project_status?projectKey=$key&$sel" \
+          curl -sf -H "Authorization: Bearer $SONAR_TOKEN" "$api/qualitygates/project_status?projectKey=$key&$sel" \
             -o reports/sonarqube/quality-gate.json || true
-          curl -sf -u "$SONAR_TOKEN:" "$api/issues/search?componentKeys=$key&$sel&ps=500" \
+          curl -sf -H "Authorization: Bearer $SONAR_TOKEN" "$api/issues/search?componentKeys=$key&$sel&ps=500" \
             -o reports/sonarqube/issues.json || true
-          curl -sf -u "$SONAR_TOKEN:" "$api/hotspots/search?projectKey=$key&$sel&ps=500" \
+          curl -sf -H "Authorization: Bearer $SONAR_TOKEN" "$api/hotspots/search?projectKey=$key&$sel&ps=500" \
             -o reports/sonarqube/hotspots.json || true
       - name: Izvještaj
         if: always()
@@ -233,7 +235,9 @@ jobs:
       - name: Pokretanje portala (docker compose)
         run: |
           mkdir -p reports/zap
-          chmod 777 reports/zap
+          # ZAP u kontejneru radi kao korisnik zap (uid 1000): pravo pisanja samo njemu
+          command -v setfacl >/dev/null || sudo apt-get install -y -qq acl
+          setfacl -m u:1000:rwx reports/zap
           ./scripts/generate-env.sh
           ./scripts/generate-cert.sh
           docker compose up -d --build --wait --wait-timeout 180

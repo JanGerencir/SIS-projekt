@@ -6,7 +6,7 @@ updates:
     schedule:
       interval: weekly
     cooldown:
-      default-days: 3             # nove verzije čekaju 3 dana (sigurnosna ažuriranja ne čekaju)
+      default-days: 7             # nove verzije čekaju 7 dana (sigurnosna ažuriranja ne čekaju)
     open-pull-requests-limit: 10
 
   - package-ecosystem: docker
@@ -17,18 +17,18 @@ updates:
     schedule:
       interval: weekly
     cooldown:
-      default-days: 3             # nove verzije čekaju 3 dana (sigurnosna ažuriranja ne čekaju)
+      default-days: 7             # nove verzije čekaju 7 dana (sigurnosna ažuriranja ne čekaju)
 
   - package-ecosystem: docker-compose
     directory: /
     schedule:
       interval: weekly
     cooldown:
-      default-days: 3             # nove verzije čekaju 3 dana (sigurnosna ažuriranja ne čekaju)
+      default-days: 7             # nove verzije čekaju 7 dana (sigurnosna ažuriranja ne čekaju)
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     cooldown:
-      default-days: 3             # nove verzije čekaju 3 dana (sigurnosna ažuriranja ne čekaju)
+      default-days: 7             # nove verzije čekaju 7 dana (sigurnosna ažuriranja ne čekaju)

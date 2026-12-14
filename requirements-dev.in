@@ -1,0 +1,6 @@
+# Ovisnosti za testove. Zaključana datoteka s hashevima: requirements-dev.txt
+#   ... pip-compile --generate-hashes --allow-unsafe --strip-extras requirements-dev.in
+-c requirements.txt
+-r requirements.in
+pytest==9.2.0
+pytest-cov==7.1.0

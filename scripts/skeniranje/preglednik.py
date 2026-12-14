@@ -68,7 +68,8 @@ def set_description(page, project_id, description, name=None):
 
 
 def main():
-    server = ThreadingHTTPServer(("0.0.0.0", 8000), Napadac)
+    # stranica "napadača" u izoliranom testnom kontejneru, dostupna pregledniku kao http://napadac
+    server = ThreadingHTTPServer(("0.0.0.0", 8000), Napadac)  # nosec B104
     threading.Thread(target=server.serve_forever, daemon=True).start()
 
     with sync_playwright() as p:
