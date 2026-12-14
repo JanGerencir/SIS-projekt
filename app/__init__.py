@@ -42,8 +42,6 @@ def create_app(overrides=None):
         MAX_CONTENT_LENGTH=5 * 1024 * 1024,
         UPLOAD_DIR=os.environ.get("UPLOAD_DIR", "/data/uploads"),
         LOG_DIR=os.environ.get("LOG_DIR", "/var/log/portal"),
-        # NAMJERNA GREŠKA 3 (v1): CSRF zaštita isključena (i u FlaskFormu)
-        WTF_CSRF_ENABLED=False,
     )
     if overrides:
         app.config.update(overrides)
@@ -52,7 +50,7 @@ def create_app(overrides=None):
     login_manager.init_app(app)
     login_manager.login_view = "auth.login"
     login_manager.login_message = "Prijavite se za pristup ovoj stranici."
-    # NAMJERNA GREŠKA 3 (v1): CSRFProtect se ne uključuje (csrf.init_app(app) nedostaje)
+    csrf.init_app(app)                               # CSRF token za svaki POST (Z-09)
 
     # IP adresa klijenta iz zaglavlja koje postavlja nginx, vjeruje se samo jednom proxyju
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
