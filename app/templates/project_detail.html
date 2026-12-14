@@ -3,8 +3,7 @@
 {% block content %}
 <h1>{{ project.name }}</h1>
 <p class="meta">Klijent: {{ project.client.username }} · Voditelj: {{ project.manager.username if project.manager else '–' }}</p>
-{# NAMJERNA GREŠKA 2 (v1): opis projekta prikazuje se bez escapiranja #}
-<div class="description">{{ project.description|safe }}</div>
+<div class="description">{{ project.description }}</div>
 
 {% if can_edit or can_delete %}
 <div class="actions">

@@ -7,8 +7,7 @@
   <button type="submit">Traži</button>
 </form>
 {% if q is not none %}
-{# NAMJERNA GREŠKA 2 (v1): upit pretrage prikazuje se bez escapiranja #}
-<h2>Rezultati za: {{ q|safe }}</h2>
+<h2>Rezultati za: {{ q }}</h2>
 {% if projects %}
 <table>
   <thead><tr><th>ID</th><th>Naziv</th><th>Opis</th></tr></thead>
