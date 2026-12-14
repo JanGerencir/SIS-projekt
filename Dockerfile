@@ -24,7 +24,6 @@ RUN pip install --no-cache-dir -r requirements.txt \
  && pip uninstall -y pip
 
 COPY app ./app
-COPY run.py .
 
 USER portal
 EXPOSE 8000
@@ -32,5 +31,7 @@ EXPOSE 8000
 HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=5 \
   CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/prijava', timeout=3)"]
 
-# NAMJERNA GREŠKA 9 (v1): pokretanje razvojnim poslužiteljem (app.run(debug=True)) umjesto gunicorna
-CMD ["python", "run.py"]
+# gunicorn bez debug načina; 1 proces i više threadova, pa security.log piše i rotira
+# samo jedan proces (Z-14, Z-17)
+CMD ["gunicorn", "--workers", "1", "--threads", "4", "--bind", "0.0.0.0:8000", \
+     "--access-logfile", "-", "--no-control-socket", "app:create_app()"]

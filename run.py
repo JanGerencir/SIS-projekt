@@ -1,7 +1,0 @@
-from app import create_app
-
-app = create_app()
-
-if __name__ == "__main__":
-    # NAMJERNA GREŠKA 9 (v1): razvojni poslužitelj s debug načinom umjesto gunicorna
-    app.run(host="0.0.0.0", port=8000, debug=True)
