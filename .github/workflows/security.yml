@@ -38,7 +38,7 @@ jobs:
           mkdir -p reports/gitleaks
           docker run --rm -v "$PWD:/repo" -w /repo \
             -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0='*' \
-            "$GITLEAKS_IMAGE" git /repo --no-banner --redact --exit-code 1 \
+            "$GITLEAKS_IMAGE" git /repo --config /repo/.gitleaks.toml --no-banner --redact --exit-code 1 \
             --report-format json --report-path reports/gitleaks/gitleaks.json
       - name: Izvještaj
         if: always()
@@ -232,6 +232,8 @@ jobs:
           persist-credentials: false
       - name: Pokretanje portala (docker compose)
         run: |
+          mkdir -p reports/zap
+          chmod 777 reports/zap
           ./scripts/generate-env.sh
           ./scripts/generate-cert.sh
           docker compose up -d --build --wait --wait-timeout 180
@@ -242,8 +244,6 @@ jobs:
           curl -skf -o /dev/null https://127.0.0.1:8443/prijava
       - name: ZAP baseline (pasivno skeniranje)
         run: |
-          mkdir -p reports/zap
-          chmod 777 reports/zap
           docker run --rm --network host -v "$PWD/reports/zap:/zap/wrk:rw" "$ZAP_IMAGE" \
             zap-baseline.py -t https://127.0.0.1:8443/ -I \
             -J zap-baseline.json -r zap-baseline.html -w zap-baseline.md

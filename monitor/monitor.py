@@ -18,6 +18,7 @@ from datetime import datetime, timedelta, timezone
 
 LOG_FILE = os.environ.get("SECURITY_LOG", "/var/log/portal/security.log")
 ALERT_FILE = os.environ.get("ALERT_LOG", "/var/log/alerts/alerts.log")
+HEARTBEAT_FILE = os.environ.get("HEARTBEAT_FILE", "/tmp/monitor.heartbeat")
 POLL_SECONDS = 1.0
 COOLDOWN = timedelta(minutes=5)
 
@@ -136,6 +137,12 @@ def emit(alert, alert_file):
         out.write(line + "\n")
 
 
+def heartbeat():
+    """Oznaka za healthcheck kontejnera: nadzor je živ dok se datoteka redovito osvježava."""
+    with open(HEARTBEAT_FILE, "w", encoding="utf-8") as out:
+        out.write(datetime.now(timezone.utc).isoformat(timespec="seconds"))
+
+
 def main():
     from_start = "--from-start" in sys.argv
     follower = LogFollower(LOG_FILE, from_start=from_start)
@@ -151,6 +158,7 @@ def main():
                 continue
             for alert in detector.process(event):
                 emit(alert, ALERT_FILE)
+        heartbeat()
         time.sleep(POLL_SECONDS)
 
 

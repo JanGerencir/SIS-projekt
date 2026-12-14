@@ -71,6 +71,8 @@ services:
       - logs:/var/log/portal:ro
       - alerts:/var/log/alerts
     read_only: true
+    tmpfs:
+      - /tmp:size=1m                  # samo za heartbeat healthchecka
     security_opt:
       - no-new-privileges:true
 
