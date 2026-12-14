@@ -1,10 +1,12 @@
 import os
+import uuid
 
 from flask import (Blueprint, abort, current_app, flash, redirect, send_from_directory,
                    url_for)
 from flask_login import current_user, login_required
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileField, FileRequired
+from werkzeug.utils import secure_filename
 
 from . import db
 from .access import document_for_user, project_for_user, role_required
@@ -18,9 +20,9 @@ class UploadForm(FlaskForm):
     file = FileField("PDF ugovor (najviše 5 MB)", validators=[FileRequired()])
 
 
-# NAMJERNA GREŠKA 4 (v1): dokumenti se spremaju u static/uploads, unutar web roota
 def upload_dir():
-    return os.path.join(current_app.static_folder, "uploads")
+    """Volumen uploads, izvan web roota: datoteke se preuzimaju samo kroz aplikaciju (Z-11)."""
+    return current_app.config["UPLOAD_DIR"]
 
 
 def remove_stored_file(doc):
@@ -29,14 +31,20 @@ def remove_stored_file(doc):
         os.remove(path)
 
 
-# NAMJERNA GREŠKA 4 (v1): ime datoteke iz zahtjeva i bez provjere tipa
 def save_pdf(file, project):
-    os.makedirs(upload_dir(), exist_ok=True)
-    stored_name = file.filename
+    """Prihvaća samo PDF: ekstenzija .pdf, MIME application/pdf i potpis %PDF- (Z-11)."""
+    head = file.stream.read(5)
+    file.stream.seek(0)
+    if not (file.filename and file.filename.lower().endswith(".pdf")
+            and file.mimetype == "application/pdf" and head == b"%PDF-"):
+        security_event("upload_rejected", "denied", filename=(file.filename or "")[:100],
+                       project=project.id)
+        abort(400)
+    stored_name = f"{uuid.uuid4().hex}.pdf"          # ime na disku bira poslužitelj
     path = os.path.join(upload_dir(), stored_name)
     file.save(path)
     doc = Document(project_id=project.id, stored_name=stored_name,
-                   original_name=file.filename[:200],
+                   original_name=secure_filename(file.filename)[:200] or "dokument.pdf",
                    size=os.path.getsize(path), uploaded_by=current_user.id)
     db.session.add(doc)
     db.session.commit()

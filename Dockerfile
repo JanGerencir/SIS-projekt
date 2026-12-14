@@ -25,8 +25,6 @@ RUN pip install --no-cache-dir -r requirements.txt \
 
 COPY app ./app
 COPY run.py .
-# NAMJERNA GREŠKA 4 (v1): direktorij za upload unutar web roota (static/uploads)
-RUN mkdir -p app/static/uploads && chown portal:portal app/static/uploads
 
 USER portal
 EXPOSE 8000
