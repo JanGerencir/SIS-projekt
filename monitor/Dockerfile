@@ -17,5 +17,5 @@ COPY monitor.py .
 
 USER monitor
 HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 \
-  CMD ["python", "-c", "import os, sys, time; sys.exit(time.time() - os.path.getmtime('/tmp/monitor.heartbeat') > 30)"]
+  CMD ["python", "-c", "import os, sys, time; sys.exit(time.time() - os.path.getmtime('/var/log/alerts/.heartbeat') > 30)"]
 CMD ["python", "monitor.py"]
