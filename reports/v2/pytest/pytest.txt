@@ -1,0 +1,48 @@
+ Network sis-projekt-test_test Creating 
+ Network sis-projekt-test_test Created 
+ Container sis-projekt-test-test-db-1 Creating 
+ Container sis-projekt-test-test-db-1 Created 
+ Container sis-projekt-test-test-db-1 Starting 
+ Container sis-projekt-test-test-db-1 Started 
+ Container sis-projekt-test-test-db-1 Waiting 
+ Container sis-projekt-test-test-db-1 Healthy 
+ Container sis-projekt-test-tests-run-c3f08f5bfe72 Creating 
+ Container sis-projekt-test-tests-run-c3f08f5bfe72 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /src
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collected 110 items
+
+tests/test_access.py ...................                                 [ 17%]
+tests/test_admin.py ............                                         [ 28%]
+tests/test_auth.py ........................                              [ 50%]
+tests/test_config.py ..........                                          [ 59%]
+tests/test_documents.py ..........                                       [ 68%]
+tests/test_input_output.py ..................                            [ 84%]
+tests/test_logging.py .....                                              [ 89%]
+tests/test_monitor.py ............                                       [100%]
+
+---------------------- generated xml file: /out/junit.xml ----------------------
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                  Stmts   Miss  Cover
+-----------------------------------------
+app/__init__.py          61      0   100%
+app/access.py            43      1    98%
+app/admin.py             83      1    99%
+app/auth.py              62      2    97%
+app/cli.py               44      4    91%
+app/documents.py         61      1    98%
+app/models.py            52      0   100%
+app/passwords.py         17      0   100%
+app/projects.py          88      3    97%
+app/security_log.py       9      0   100%
+monitor/monitor.py      112     20    82%
+-----------------------------------------
+TOTAL                   632     32    95%
+Coverage XML written to file /out/coverage.xml
+============================= 110 passed in 27.49s =============================

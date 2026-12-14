@@ -82,8 +82,8 @@ def main():
         # bez navodnika: u v1 apostrof ruši SQL upit pretrage (greška 1)
         payload = "<script>document.body.dataset.xss=String.fromCharCode(80,48,49)</script>"
         klijent.goto(f"{BASE}/projekti/pretraga?q=" + payload.replace("#", "%23"))
-        html = klijent.content()
-        u_kodu = payload in html
+        # u kodu = payload je u DOM-u postao element (a ne escapirani tekst)
+        u_kodu = klijent.evaluate("!!document.querySelector('h2 script')")
         record("P-01", "WSTG-INPV-01", "reflektirani XSS u pretrazi (<script>)",
                u_kodu, marker(klijent) == "P01", bool(msgs))
 
@@ -92,7 +92,7 @@ def main():
         set_description(voditelj, 1, payload)
         msgs = watch(klijent)
         klijent.goto(f"{BASE}/projekti/1")
-        u_kodu = 'onerror="document.body.dataset.xss' in klijent.content()
+        u_kodu = klijent.evaluate("!!document.querySelector('.description img[onerror]')")
         record("P-02", "WSTG-INPV-02", "pohranjeni XSS u opisu projekta (onerror)",
                u_kodu, marker(klijent) == "P02", bool(msgs))
 
@@ -108,7 +108,8 @@ def main():
         msgs = watch(klijent)
         klijent.goto(f"{BASE}/projekti/1")
         klijent.wait_for_timeout(500)
-        u_kodu = upload_ok and '<script src="/static/uploads/napad-p03.js">' in klijent.content()
+        u_kodu = upload_ok and klijent.evaluate(
+            "!!document.querySelector('.description script[src=\"/static/uploads/napad-p03.js\"]')")
         record("P-03", "WSTG-INPV-02, WSTG-BUSL-09",
                "XSS + upload JS-a: <script src> s istog izvora", u_kodu,
                marker(klijent) == "P03", bool(msgs),
@@ -128,12 +129,14 @@ def main():
         attack.wait_for_load_state()
         attack.wait_for_timeout(1000)
         landed = attack.url
+        heading = attack.evaluate("(document.querySelector('h1') || {}).textContent || ''")
         voditelj.goto(f"{BASE}/projekti/1")
         izmijenjen = "CSRF-P04" in voditelj.content()
         cookie = next(c for c in vctx.cookies() if c["name"] == "session")
         record("P-04", "WSTG-SESS-05", "CSRF: forma s drugog sjedišta (http://napadac)",
                None, izmijenjen, False,
-               f"kolačić SameSite={cookie['sameSite']}; preglednik završio na {landed.replace(BASE, '')}")
+               f"kolačić SameSite={cookie['sameSite']}; preglednik završio na "
+               f"{landed.replace(BASE, '')} ({heading.strip()})")
         browser.close()
     server.shutdown()
 

@@ -1,0 +1,126 @@
+[
+ {
+  "alat": "Gitleaks",
+  "izvjestaj": "povijest Gita",
+  "ukupno": 0,
+  "po_ozbiljnosti": {}
+ },
+ {
+  "alat": "Semgrep",
+  "izvjestaj": "kod",
+  "ukupno": 2,
+  "po_ozbiljnosti": {
+   "WARNING": 2
+  }
+ },
+ {
+  "alat": "Bandit",
+  "izvjestaj": "kod",
+  "ukupno": 0,
+  "po_ozbiljnosti": {}
+ },
+ {
+  "alat": "Trivy",
+  "izvjestaj": "requirements",
+  "ukupno": 0,
+  "po_ozbiljnosti": {}
+ },
+ {
+  "alat": "Trivy",
+  "izvjestaj": "Docker slika",
+  "ukupno": 190,
+  "po_ozbiljnosti": {
+   "LOW": 68,
+   "HIGH": 47,
+   "MEDIUM": 59,
+   "UNKNOWN": 16
+  }
+ },
+ {
+  "alat": "Trivy",
+  "izvjestaj": "Dockerfile",
+  "ukupno": 0,
+  "po_ozbiljnosti": {}
+ },
+ {
+  "alat": "ZAP",
+  "izvjestaj": "baseline",
+  "ukupno": 9,
+  "po_ozbiljnosti": {
+   "Low": 2,
+   "Informational": 7
+  }
+ },
+ {
+  "alat": "ZAP",
+  "izvjestaj": "aktivni A, bez prijave",
+  "ukupno": 5,
+  "po_ozbiljnosti": {
+   "Informational": 5
+  }
+ },
+ {
+  "alat": "ZAP",
+  "izvjestaj": "aktivni B, administrator",
+  "ukupno": 4,
+  "po_ozbiljnosti": {
+   "Informational": 4
+  }
+ },
+ {
+  "alat": "SonarQube",
+  "izvjestaj": "problemi (pipeline)",
+  "ukupno": 31,
+  "po_ozbiljnosti": {
+   "CODE_SMELL/MAJOR": 31
+  }
+ },
+ {
+  "alat": "SonarQube",
+  "izvjestaj": "security hotspots",
+  "ukupno": 0,
+  "po_ozbiljnosti": {}
+ },
+ {
+  "alat": "Dependabot",
+  "izvjestaj": "otvoreni alerti (jedinstveni)",
+  "ukupno": 0,
+  "po_ozbiljnosti": {}
+ },
+ {
+  "alat": "pytest",
+  "izvjestaj": "testovi",
+  "ukupno": 110,
+  "po_ozbiljnosti": {
+   "pao": 0,
+   "prošao": 110
+  }
+ },
+ {
+  "alat": "Skripte napada",
+  "izvjestaj": "9 napada",
+  "ukupno": 9,
+  "po_ozbiljnosti": {
+   "ZAŠTIĆENO": 9
+  }
+ },
+ {
+  "alat": "Ručni testovi",
+  "izvjestaj": "WSTG (curl)",
+  "ukupno": 27,
+  "po_ozbiljnosti": {
+   "prošao": 27,
+   "pao": 0
+  }
+ },
+ {
+  "alat": "Nadzor",
+  "izvjestaj": "alarmi",
+  "ukupno": 3,
+  "po_ozbiljnosti": {
+   "pravilo a": 1,
+   "pravilo b": 1,
+   "pravilo c": 1
+  }
+ }
+]

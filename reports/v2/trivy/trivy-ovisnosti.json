@@ -1,0 +1,271 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a2769d-b444-7ce3-876d-57474fe0a36f",
+  "CreatedAt": "2026-12-14T22:12:56.516846667Z",
+  "ArtifactID": "sha256:09ca52cf1c7ec83f38d3a49f8a4bbea052dd4128d6f052c29c20b0230187cf70",
+  "ArtifactName": "/src",
+  "ArtifactType": "repository",
+  "Metadata": {
+    "RepoURL": "https://github.com/JanGerencir/SIS-projekt.git",
+    "Branch": "main",
+    "Tags": [
+      "v2-sigurna"
+    ],
+    "Commit": "75af805473b0f751350864e7054086abab24defb",
+    "CommitMsg": "Nadzor: heartbeat u volumenu alarma umjesto u /tmp (SonarQube S5443)",
+    "Author": "Jan Gerenčir \u003cjgerencir21@foi.hr\u003e",
+    "Committer": "Jan Gerenčir \u003cjgerencir21@foi.hr\u003e"
+  },
+  "Results": [
+    {
+      "Target": "requirements.txt",
+      "Class": "lang-pkgs",
+      "Type": "pip",
+      "Packages": [
+        {
+          "Name": "blinker",
+          "Identifier": {
+            "PURL": "pkg:pypi/blinker@1.9.0",
+            "UID": "87e44f5ac1774415"
+          },
+          "Version": "1.9.0",
+          "Locations": [
+            {
+              "StartLine": 7,
+              "EndLine": 7
+            }
+          ],
+          "AnalyzedBy": "pip"
+        },
+        {
+          "Name": "click",
+          "Identifier": {
+            "PURL": "pkg:pypi/click@8.5.1",
+            "UID": "cfa9427f379f44ff"
+          },
+          "Version": "8.5.1",
+          "Locations": [
+            {
+              "StartLine": 11,
+              "EndLine": 11
+            }
+          ],
+          "AnalyzedBy": "pip"
+        },
+        {
+          "Name": "flask",
+          "Identifier": {
+            "PURL": "pkg:pypi/flask@3.1.3",
+            "UID": "fe89b84ed19d8c48"
+          },
+          "Version": "3.1.3",
+          "Locations": [
+            {
+              "StartLine": 15,
+              "EndLine": 15
+            }
+          ],
+          "AnalyzedBy": "pip"
+        },
+        {
+          "Name": "flask-login",
+          "Identifier": {
+            "PURL": "pkg:pypi/flask-login@0.6.3",
+            "UID": "e8a710dfaccc2c06"
+          },
+          "Version": "0.6.3",
+          "Locations": [
+            {
+              "StartLine": 23,
+              "EndLine": 23
+            }
+          ],
+          "AnalyzedBy": "pip"
+        },
+        {
+          "Name": "flask-sqlalchemy",
+          "Identifier": {
+            "PURL": "pkg:pypi/flask-sqlalchemy@3.1.1",
+            "UID": "8173c5f0bf38c4e2"
+          },
+          "Version": "3.1.1",
+          "Locations": [
+            {
+              "StartLine": 27,
+              "EndLine": 27
+            }
+          ],
+          "AnalyzedBy": "pip"
+        },
+        {
+          "Name": "flask-wtf",
+          "Identifier": {
+            "PURL": "pkg:pypi/flask-wtf@1.3.0",
+            "UID": "932dc0a557f8123c"
+          },
+          "Version": "1.3.0",
+          "Locations": [
+            {
+              "StartLine": 31,
+              "EndLine": 31
+            }
+          ],
+          "AnalyzedBy": "pip"
+        },
+        {
+          "Name": "gunicorn",
+          "Identifier": {
+            "PURL": "pkg:pypi/gunicorn@27.0.1",
+            "UID": "b0d110602861e9e2"
+          },
+          "Version": "27.0.1",
+          "Locations": [
+            {
+              "StartLine": 35,
+              "EndLine": 35
+            }
+          ],
+          "AnalyzedBy": "pip"
+        },
+        {
+          "Name": "itsdangerous",
+          "Identifier": {
+            "PURL": "pkg:pypi/itsdangerous@2.2.0",
+            "UID": "41c7c49f1d752fcb"
+          },
+          "Version": "2.2.0",
+          "Locations": [
+            {
+              "StartLine": 39,
+              "EndLine": 39
+            }
+          ],
+          "AnalyzedBy": "pip"
+        },
+        {
+          "Name": "jinja2",
+          "Identifier": {
+            "PURL": "pkg:pypi/jinja2@3.1.6",
+            "UID": "f6fd2cdee6db0ec6"
+          },
+          "Version": "3.1.6",
+          "Locations": [
+            {
+              "StartLine": 45,
+              "EndLine": 45
+            }
+          ],
+          "AnalyzedBy": "pip"
+        },
+        {
+          "Name": "markupsafe",
+          "Identifier": {
+            "PURL": "pkg:pypi/markupsafe@3.0.4",
+            "UID": "5918d285f62ee2cd"
+          },
+          "Version": "3.0.4",
+          "Locations": [
+            {
+              "StartLine": 49,
+              "EndLine": 49
+            }
+          ],
+          "AnalyzedBy": "pip"
+        },
+        {
+          "Name": "psycopg",
+          "Identifier": {
+            "PURL": "pkg:pypi/psycopg@3.3.10",
+            "UID": "fd159f350f732240"
+          },
+          "Version": "3.3.10",
+          "Locations": [
+            {
+              "StartLine": 206,
+              "EndLine": 206
+            }
+          ],
+          "AnalyzedBy": "pip"
+        },
+        {
+          "Name": "psycopg-binary",
+          "Identifier": {
+            "PURL": "pkg:pypi/psycopg-binary@3.3.10",
+            "UID": "e4d88185466dae2"
+          },
+          "Version": "3.3.10",
+          "Locations": [
+            {
+              "StartLine": 210,
+              "EndLine": 210
+            }
+          ],
+          "AnalyzedBy": "pip"
+        },
+        {
+          "Name": "sqlalchemy",
+          "Identifier": {
+            "PURL": "pkg:pypi/sqlalchemy@2.1.10",
+            "UID": "7c2c2bf789a13237"
+          },
+          "Version": "2.1.10",
+          "Locations": [
+            {
+              "StartLine": 278,
+              "EndLine": 278
+            }
+          ],
+          "AnalyzedBy": "pip"
+        },
+        {
+          "Name": "typing-extensions",
+          "Identifier": {
+            "PURL": "pkg:pypi/typing-extensions@4.16.0",
+            "UID": "7459c7ec20bb9979"
+          },
+          "Version": "4.16.0",
+          "Locations": [
+            {
+              "StartLine": 354,
+              "EndLine": 354
+            }
+          ],
+          "AnalyzedBy": "pip"
+        },
+        {
+          "Name": "werkzeug",
+          "Identifier": {
+            "PURL": "pkg:pypi/werkzeug@3.1.9",
+            "UID": "449dbc41cfae6926"
+          },
+          "Version": "3.1.9",
+          "Locations": [
+            {
+              "StartLine": 358,
+              "EndLine": 358
+            }
+          ],
+          "AnalyzedBy": "pip"
+        },
+        {
+          "Name": "wtforms",
+          "Identifier": {
+            "PURL": "pkg:pypi/wtforms@3.3.2",
+            "UID": "f772b5d3da6ecfcd"
+          },
+          "Version": "3.3.2",
+          "Locations": [
+            {
+              "StartLine": 365,
+              "EndLine": 365
+            }
+          ],
+          "AnalyzedBy": "pip"
+        }
+      ]
+    }
+  ]
+}

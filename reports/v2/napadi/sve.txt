@@ -1,0 +1,156 @@
+################ 01-sqli ################
+
+== UNION nad tablicom users (klijent1)
+   HTTP 200
+   [ok] nema redaka iz tablice users
+
+== ') OR 1=1 -- zaobilazi filtar vlasništva
+   klijent1 inače vidi 2 projekata, s injekcijom 0
+   [ok] injekcija ne vraća tuđe projekte
+
+== apostrof u upitu
+   HTTP 200 (500 znači da je unos dospio u SQL)
+
+REZULTAT 01-sqli: ZAŠTIĆENO
+
+################ 02-xss ################
+
+== reflektirani XSS u pretrazi (klijent1)
+   [ok] upit je escapiran
+
+== pohranjeni XSS u opisu projekta 1 (unosi voditelj, gleda klijent1)
+   [ok] opis je escapiran
+   opis projekta 1 vraćen (HTTP 302)
+
+== iskoristivost u pregledniku
+   CSP: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+   inline skripte i on* atributi blokirani su CSP-om; izvršava se samo skripta s istog
+   izvora, npr. JS datoteka učitana kroz nesiguran upload (vidi 04-upload)
+
+REZULTAT 02-xss: ZAŠTIĆENO
+
+################ 03-csrf ################
+
+== tokeni u formama
+   [ok] forma ima csrf_token
+
+== POST bez tokena sa stranim Origin i Referer (voditelj mijenja projekt 1)
+   HTTP 400
+   [ok] zahtjev bez tokena je odbijen
+
+== iskoristivost u pregledniku
+   kolačić sesije: SameSite=Lax
+   SameSite=Lax: preglednik ne šalje kolačić uz međusajtni POST,
+   pa je izravan CSRF s tuđe stranice blokiran; napad radi s iste stranice (npr. kroz XSS)
+
+REZULTAT 03-csrf: ZAŠTIĆENO
+
+################ 04-upload ################
+
+== kontrola: ispravan PDF (mora proći, inače napad nije izveden)
+   HTTP 302
+
+== HTML umjesto PDF-a (klijent1, svoj projekt 1)
+   HTTP 400
+   [ok] HTML datoteka je odbijena
+
+== HTML s ekstenzijom .pdf i tipom application/pdf (bez potpisa %PDF-)
+   HTTP 400
+   [ok] datoteka bez potpisa %PDF- je odbijena
+
+== izravan pristup učitanoj datoteci bez prijave (web root)
+   [ok] GET /static/uploads/napad-04.html bez prijave: 404
+   [ok] GET /static/uploads/napad-04-lazni.pdf bez prijave: 404
+
+== path traversal u imenu datoteke
+   HTTP 302
+   [ok] ime iz zahtjeva ne određuje putanju na disku
+   ime zadnje datoteke na disku: d3a154463d644dbeba57920ddcb177b6.pdf
+
+== čišćenje
+   dokumenti napad-04 obrisani
+
+REZULTAT 04-upload: ZAŠTIĆENO
+
+################ 05-lozinke ################
+
+== prijava zadanim računom admin / TechNova2024!
+   [ok] zadani račun ne postoji ili lozinka ne vrijedi
+
+== zadane lozinke u kodu
+   [ok] nema lozinki zapisanih u kodu
+
+== algoritam hashiranja lozinki u bazi
+   scrypt:32768:8:3 3
+   [ok] sve lozinke su scrypt hashevi
+
+REZULTAT 05-lozinke: ZAŠTIĆENO
+
+################ 06-idor ################
+
+== priprema: klijent2 učitava ugovor u svoj projekt 3
+   HTTP 302
+   ID dokumenta: 3
+
+== klijent1 mijenja ID u URL-u
+   [ok] GET /projekti/3 (tuđi): 404
+   [ok] GET /projekti/4 (tuđi): 404
+   [ok] GET /dokumenti/3 (tuđi ugovor): 404
+   GET /projekti/999999 (nepostojeći): 404 (tuđi i nepostojeći trebaju dati isti kod)
+
+== čišćenje
+   ugovor obrisan
+
+REZULTAT 06-idor: ZAŠTIĆENO
+
+################ 07-ranjiva-biblioteka ################
+
+== Trivy nad requirements.txt (HIGH, CRITICAL)
+   [ok] nema ranjivosti HIGH ni CRITICAL
+
+== verzije u pokrenutom kontejneru
+   Flask 3.1.3 / Werkzeug 3.1.9
+
+REZULTAT 07-ranjiva-biblioteka: ZAŠTIĆENO
+
+################ 08-tajne ################
+
+== Gitleaks nad kodom (bez .env)
+   [ok] Gitleaks ne nalazi tajne u kodu
+
+== lozinka baze zapisana u kodu
+   [ok] lozinka baze dolazi iz okruženja
+
+== krivotvorenje sesije ključem iz koda
+   [ok] u kodu nema SECRET_KEY, krivotvorenje se ne može pokušati
+
+REZULTAT 08-tajne: ZAŠTIĆENO
+
+################ 09-debug ################
+
+== greška u obradi zahtjeva (apostrof u pretrazi)
+   HTTP 200
+   [ok] nema stack tracea u odgovoru
+
+== konzola debuggera /console
+   HTTP 404
+   [ok] konzola nije dostupna
+
+== poslužitelj u kontejneru aplikacije
+   PID 1: /usr/local/bin/python3.13 /usr/local/bin/gunicorn --workers 1 --threads 4 --bind 0.0.0.0:8000 --access-logfile - --no-control-socket app:create_app() 
+   [ok] aplikacija radi pod gunicornom
+
+REZULTAT 09-debug: ZAŠTIĆENO
+
+================ SAŽETAK ================
+| Napad                  | Rezultat      |
+|------------------------|---------------|
+| 01-sqli                | ZAŠTIĆENO   |
+| 02-xss                 | ZAŠTIĆENO   |
+| 03-csrf                | ZAŠTIĆENO   |
+| 04-upload              | ZAŠTIĆENO   |
+| 05-lozinke             | ZAŠTIĆENO   |
+| 06-idor                | ZAŠTIĆENO   |
+| 07-ranjiva-biblioteka  | ZAŠTIĆENO   |
+| 08-tajne               | ZAŠTIĆENO   |
+| 09-debug               | ZAŠTIĆENO   |

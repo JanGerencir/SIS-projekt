@@ -1,0 +1,60 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a2769d-bc81-7137-93d7-7d66ecf749f3",
+  "CreatedAt": "2026-12-14T22:12:58.62508121Z",
+  "ArtifactID": "sha256:09ca52cf1c7ec83f38d3a49f8a4bbea052dd4128d6f052c29c20b0230187cf70",
+  "ArtifactName": "/src",
+  "ArtifactType": "repository",
+  "Metadata": {
+    "RepoURL": "https://github.com/JanGerencir/SIS-projekt.git",
+    "Branch": "main",
+    "Tags": [
+      "v2-sigurna"
+    ],
+    "Commit": "75af805473b0f751350864e7054086abab24defb",
+    "CommitMsg": "Nadzor: heartbeat u volumenu alarma umjesto u /tmp (SonarQube S5443)",
+    "Author": "Jan Gerenčir \u003cjgerencir21@foi.hr\u003e",
+    "Committer": "Jan Gerenčir \u003cjgerencir21@foi.hr\u003e"
+  },
+  "Results": [
+    {
+      "Target": "Dockerfile",
+      "Class": "config",
+      "Type": "dockerfile",
+      "MisconfSummary": {
+        "Successes": 27,
+        "Failures": 0
+      }
+    },
+    {
+      "Target": "monitor/Dockerfile",
+      "Class": "config",
+      "Type": "dockerfile",
+      "MisconfSummary": {
+        "Successes": 27,
+        "Failures": 0
+      }
+    },
+    {
+      "Target": "tests/Dockerfile",
+      "Class": "config",
+      "Type": "dockerfile",
+      "MisconfSummary": {
+        "Successes": 27,
+        "Failures": 0
+      }
+    },
+    {
+      "Target": "tests/preglednik/Dockerfile",
+      "Class": "config",
+      "Type": "dockerfile",
+      "MisconfSummary": {
+        "Successes": 27,
+        "Failures": 0
+      }
+    }
+  ]
+}
