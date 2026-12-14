@@ -1,7 +1,7 @@
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
 from flask_wtf import FlaskForm
-from sqlalchemy import text
+from sqlalchemy import or_
 from wtforms import SelectField, StringField, TextAreaField
 from wtforms.validators import DataRequired, Length
 
@@ -111,14 +111,12 @@ def search():
     q = request.args.get("q", "").strip()
     if not 1 <= len(q) <= 100:
         abort(400)
-    # NAMJERNA GREŠKA 1 (v1): korisnički unos spojen u SQL upit f-stringom
-    visibility = {
-        "administrator": "TRUE",
-        "voditelj": f"manager_id = {int(current_user.id)}",
-        "klijent": f"client_id = {int(current_user.id)}",
-    }.get(current_user.role, "FALSE")
-    sql = (f"SELECT id, name, description FROM projects "
-           f"WHERE (name ILIKE '%{q}%' OR description ILIKE '%{q}%') AND {visibility} "
-           f"ORDER BY id LIMIT {SEARCH_LIMIT}")
-    projects = db.session.execute(text(sql)).all()
+    # Z-07: unos je samo vrijednost parametra (ILIKE s escapiranim % i _), nikad dio SQL-a;
+    # pretraga kreće od visible_projects(), pa ne vraća tuđe projekte (Z-10)
+    stmt = (visible_projects()
+            .where(or_(Project.name.icontains(q, autoescape=True),
+                       Project.description.icontains(q, autoescape=True)))
+            .order_by(Project.id)
+            .limit(SEARCH_LIMIT))
+    projects = db.session.scalars(stmt).all()
     return render_template("search.html", q=q, projects=projects)
