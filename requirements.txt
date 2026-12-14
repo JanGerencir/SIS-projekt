@@ -1,8 +1,7 @@
 # Fiksne verzije svih ovisnosti, uključujući tranzitivne (Z-19)
 blinker==1.9.0
 click==8.5.1
-# NAMJERNA GREŠKA 7 (v1): stare verzije Flaska i Werkzeuga, Werkzeug 3.0.1 ima CVE-2024-34069 (HIGH)
-Flask==3.0.3
+Flask==3.1.3
 Flask-Login==0.6.3
 Flask-SQLAlchemy==3.1.1
 Flask-WTF==1.3.0
@@ -14,6 +13,5 @@ psycopg==3.3.10
 psycopg-binary==3.3.10
 SQLAlchemy==2.1.10
 typing_extensions==4.16.0
-# NAMJERNA GREŠKA 7 (v1): vidi Flask iznad
-Werkzeug==3.0.1
+Werkzeug==3.1.9
 WTForms==3.3.2
