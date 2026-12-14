@@ -21,14 +21,17 @@ name=$(html field name < "$TMP/form.html")
 desc=$(html field description < "$TMP/form.html")
 client=$(html field client_id < "$TMP/form.html")
 manager=$(html field manager_id < "$TMP/form.html")
-vrati_projekt voditelj 1 "$name" "Opis $PAYLOAD_S" "$client" "$manager"
+code=$(vrati_projekt voditelj 1 "$name" "Opis $PAYLOAD_S" "$client" "$manager")
+if [ "$code" != "302" ]; then
+    echo "   Voditelj nije mogao spremiti opis (HTTP $code), napad se ne može izvesti."
+    rezultat_greska
+fi
 if c -b "$(jar klijent1)" "$BASE/projekti/1" | grep -qF "$PAYLOAD_S"; then
     nalaz "opis se prikazuje neescapiran: $PAYLOAD_S"
 else
     ok "opis je escapiran"
 fi
-vrati_projekt voditelj 1 "$name" "$desc" "$client" "$manager"
-info "opis projekta 1 vraćen"
+info "opis projekta 1 vraćen (HTTP $(vrati_projekt voditelj 1 "$name" "$desc" "$client" "$manager"))"
 
 naslov "iskoristivost u pregledniku"
 csp=$(c -I -b "$(jar klijent1)" "$BASE/projekti/1" | tr -d '\r' | grep -i '^content-security-policy:' \

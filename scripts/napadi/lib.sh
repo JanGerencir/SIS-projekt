@@ -26,7 +26,9 @@ fi
 
 NALAZI=0
 
-c() { curl -sk --max-time 30 "$@"; }
+# Referer s istog izvora kao preglednik: Flask-WTF uz HTTPS provjerava i Referer (WTF_CSRF_SSL_STRICT).
+# Napad s tuđeg izvora zadaje svoj Referer s -H, koji ima prednost.
+c() { curl -sk --max-time 30 --referer "$BASE/" "$@"; }
 html() { python3 "$NAPADI_DIR/html_util.py" "$@"; }
 dc() { docker compose "$@"; }
 
@@ -83,14 +85,15 @@ trazi_prijavu() {
     fi
 }
 
-# csrf_sa KORISNIK PUTANJA -> CSRF token iz stranice (prazno ako ga nema)
-csrf_sa() { c -b "$(jar "$1")" "$BASE$2" | html csrf; }
+# csrf_sa KORISNIK PUTANJA -> CSRF token iz stranice (prazno ako ga nema).
+# Kolačić se sprema (-c) jer Flask-WTF pri prvom tokenu zapisuje tajnu u sesiju.
+csrf_sa() { c -b "$(jar "$1")" -c "$(jar "$1")" "$BASE$2" | html csrf; }
 
-# Vraća projekt u stanje prije napada (legitimna izmjena, s CSRF tokenom ako postoji).
+# Legitimna izmjena projekta (s CSRF tokenom ako postoji); ispisuje HTTP kod (302 = spremljeno).
 vrati_projekt() {
     local user=$1 pid=$2 name=$3 desc=$4 client=$5 manager=$6 token
     token=$(csrf_sa "$user" "/projekti/$pid/uredi")
-    c -b "$(jar "$user")" -o /dev/null "$BASE/projekti/$pid/uredi" \
+    c -b "$(jar "$user")" -c "$(jar "$user")" -o /dev/null -w '%{http_code}' "$BASE/projekti/$pid/uredi" \
         --data-urlencode "csrf_token=$token" --data-urlencode "name=$name" \
         --data-urlencode "description=$desc" -d "client_id=$client" -d "manager_id=$manager"
 }
@@ -98,7 +101,7 @@ vrati_projekt() {
 # obrisi_dokumente KORISNIK PROJEKT UZORAK -> briše dokumente projekta čiji naziv sadrži uzorak
 obrisi_dokumente() {
     local user=$1 pid=$2 uzorak=$3 page id token
-    page=$(c -b "$(jar "$user")" "$BASE/projekti/$pid")
+    page=$(c -b "$(jar "$user")" -c "$(jar "$user")" "$BASE/projekti/$pid")
     token=$(printf '%s' "$page" | html csrf)
     printf '%s' "$page" | html cells | grep -F -- "$uzorak" | cut -d'|' -f1 | while read -r id; do
         [ -n "$id" ] && c -b "$(jar "$user")" -o /dev/null -X POST \

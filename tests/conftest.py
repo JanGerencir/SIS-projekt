@@ -112,8 +112,10 @@ class PortalClient:
                                environ_base=self.environ, **kw)
 
     def post(self, path, **kw):
+        # Referer s istog izvora kao preglednik (Flask-WTF ga uz HTTPS provjerava)
+        headers = {"Referer": "https://localhost/", **kw.pop("headers", {})}
         return self.client.post(path, base_url="https://localhost",
-                                environ_base=self.environ, **kw)
+                                environ_base=self.environ, headers=headers, **kw)
 
     def csrf(self, path):
         match = CSRF_RE.search(self.get(path).get_data(as_text=True))

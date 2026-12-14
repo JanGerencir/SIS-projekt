@@ -8,7 +8,7 @@ printf '%%PDF-1.4\n%% Povjerljivi ugovor klijenta 2 (napad-06)\n%%%%EOF\n' > "$T
 
 naslov "priprema: klijent2 učitava ugovor u svoj projekt 3"
 token=$(csrf_sa klijent2 "/projekti/3")
-c -b "$(jar klijent2)" -o /dev/null -w "   HTTP %{http_code}\n" "$BASE/projekti/3/dokumenti" \
+c -b "$(jar klijent2)" -c "$(jar klijent2)" -o /dev/null -w "   HTTP %{http_code}\n" "$BASE/projekti/3/dokumenti" \
   -F "csrf_token=$token" -F "file=@$TMP/ugovor-06.pdf;filename=ugovor-06.pdf;type=application/pdf"
 doc=$(c -b "$(jar klijent2)" "$BASE/projekti/3" | html cells | grep -F 'ugovor-06.pdf' | cut -d'|' -f1 | tail -1)
 if [ -z "$doc" ]; then

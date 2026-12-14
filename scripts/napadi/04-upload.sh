@@ -10,9 +10,17 @@ printf '%%PDF-1.4\n%% napad-04\n%%%%EOF\n' > "$TMP/napad-04-ok.pdf"
 upload() {   # upload DATOTEKA IME TIP -> HTTP kod
     local token
     token=$(csrf_sa klijent1 "/projekti/1")
-    c -b "$J" -o /dev/null -w '%{http_code}' "$BASE/projekti/1/dokumenti" \
+    c -b "$J" -c "$J" -o /dev/null -w '%{http_code}' "$BASE/projekti/1/dokumenti" \
         -F "csrf_token=$token" -F "file=@$1;filename=$2;type=$3"
 }
+
+naslov "kontrola: ispravan PDF (mora proći, inače napad nije izveden)"
+code=$(upload "$TMP/napad-04-ok.pdf" "napad-04-kontrola.pdf" "application/pdf")
+info "HTTP $code"
+if [ "$code" != "302" ]; then
+    echo "   Ispravan PDF nije prihvaćen, napad se ne može izvesti."
+    rezultat_greska
+fi
 
 naslov "HTML umjesto PDF-a (klijent1, svoj projekt 1)"
 code=$(upload "$TMP/napad-04.html" "napad-04.html" "text/html")

@@ -22,8 +22,7 @@ code=$(c -b "$J" -o /dev/null -w '%{http_code}' \
 info "HTTP $code"
 if c -b "$J" "$BASE/projekti/1" | grep -qF "$MARKER"; then
     nalaz "projekt je izmijenjen zahtjevom bez CSRF tokena"
-    vrati_projekt voditelj 1 "$name" "$desc" "$client" "$manager"
-    info "projekt 1 vraćen"
+    info "projekt 1 vraćen (HTTP $(vrati_projekt voditelj 1 "$name" "$desc" "$client" "$manager"))"
 else
     ok "zahtjev bez tokena je odbijen"
 fi
