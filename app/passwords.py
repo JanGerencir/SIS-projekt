@@ -1,9 +1,10 @@
-import hashlib
-import hmac
 from pathlib import Path
+
+from werkzeug.security import check_password_hash, generate_password_hash
 
 MIN_LENGTH = 12
 MAX_LENGTH = 128
+PASSWORD_METHOD = "scrypt:32768:8:3"                 # N=2^15, r=8, p=3 (OWASP)
 
 _COMMON_FILE = Path(__file__).with_name("common_passwords.txt")
 COMMON_PASSWORDS = frozenset(
@@ -13,14 +14,13 @@ COMMON_PASSWORDS = frozenset(
 )
 
 
-# NAMJERNA GREŠKA 5 (v1): lozinke se hashiraju MD5-om, bez soli
 def hash_password(password):
-    return hashlib.md5(password.encode("utf-8")).hexdigest()
+    """scrypt sa solju iz werkzeug.security (Z-01)."""
+    return generate_password_hash(password, method=PASSWORD_METHOD)
 
 
-# NAMJERNA GREŠKA 5 (v1): provjera MD5 hasha
 def verify_password(password_hash, password):
-    return hmac.compare_digest(password_hash, hash_password(password))
+    return check_password_hash(password_hash, password)
 
 
 def password_problem(password):

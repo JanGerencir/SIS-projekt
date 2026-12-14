@@ -11,7 +11,7 @@ else
 fi
 
 naslov "zadane lozinke u kodu"
-if grep -rnE '(PASSWORD|password)[A-Z_]* = "[^"]{6,}"' app/ --include=*.py | grep -v APP_DB_PASSWORD > "$TMP/kod.txt"; then
+if grep -rnE '[A-Za-z_]*(PASSWORD|password) = "[^"]{6,}"' app/ --include=*.py | grep -v APP_DB_PASSWORD > "$TMP/kod.txt"; then
     nalaz "lozinka zapisana u kodu:"
     sed 's/^/       /' "$TMP/kod.txt"
 else

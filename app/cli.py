@@ -9,10 +9,6 @@ from .passwords import hash_password, password_problem
 
 USERNAME_RE = re.compile(r"^[A-Za-z0-9._-]{3,50}$")
 
-# NAMJERNA GREŠKA 5 (v1): zadani administratorski račun s lozinkom zapisanom u kodu
-DEFAULT_ADMIN_USERNAME = "admin"
-DEFAULT_ADMIN_PASSWORD = "TechNova2024!"
-
 SEED_USERS = (
     ("voditelj", "voditelj", "SEED_VODITELJ_PASSWORD"),
     ("klijent1", "klijent", "SEED_KLIJENT1_PASSWORD"),
@@ -55,7 +51,7 @@ def register_cli(app):
 
     @app.cli.command("seed")
     def seed():
-        """Testni korisnici (lozinke iz .env) i projekti."""
+        """Testni korisnici (lozinke iz .env) i projekti. Administrator se stvara s create-admin."""
         if db.session.scalar(db.select(db.func.count(User.id))):
             raise click.ClickException("Baza već ima korisnike, seed se preskače.")
         users = {}
@@ -65,10 +61,6 @@ def register_cli(app):
             if problem:
                 raise click.ClickException(f"{env_name}: {problem}")
             users[username] = _create_user(username, role, password)
-
-        # NAMJERNA GREŠKA 5 (v1): zadani račun admin s lozinkom iz koda
-        users[DEFAULT_ADMIN_USERNAME] = _create_user(
-            DEFAULT_ADMIN_USERNAME, "administrator", DEFAULT_ADMIN_PASSWORD)
 
         db.session.flush()
         for name, description, client, manager in SEED_PROJECTS:
