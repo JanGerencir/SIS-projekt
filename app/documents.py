@@ -67,8 +67,7 @@ def upload(project_id):
 @bp.get("/dokumenti/<int:doc_id>")
 @login_required
 def download(doc_id):
-    # NAMJERNA GREŠKA 6 (v1): dokument se dohvaća izravno po ID-u, bez provjere vlasništva
-    doc = db.get_or_404(Document, doc_id)
+    doc = document_for_user(doc_id)                  # 404 ako korisnik nema pravo (Z-10)
     security_event("download", "success", document=doc.id)
     return send_from_directory(upload_dir(), doc.stored_name, as_attachment=True,
                                download_name=doc.original_name, mimetype="application/pdf")

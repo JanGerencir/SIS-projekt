@@ -50,8 +50,7 @@ def index():
 @bp.get("/projekti/<int:project_id>")
 @login_required
 def detail(project_id):
-    # NAMJERNA GREŠKA 6 (v1): projekt se dohvaća izravno po ID-u, bez provjere vlasništva
-    project = db.get_or_404(Project, project_id)
+    project = project_for_user(project_id)           # tuđi i nepostojeći projekt: 404 (Z-10)
     return render_template("project_detail.html", project=project, upload_form=UploadForm(),
                            can_edit=can_edit_project(), can_delete=can_delete_project())
 
