@@ -3,8 +3,7 @@
 # samo SELECT, INSERT, UPDATE i DELETE nad tablicama portala, bez prava na shemu.
 set -eu
 
-# NAMJERNA GREŠKA 8 (v1): lozinka aplikacijskog korisnika baze zapisana u kodu
-APP_DB_PASSWORD="Portal-App-2024-v1"
+: "${APP_DB_PASSWORD:?APP_DB_PASSWORD nije postavljen}"   # lozinka samo iz okruženja (Z-06)
 
 psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" \
      -v app_password="$APP_DB_PASSWORD" -v db_name="$POSTGRES_DB" <<'EOSQL'

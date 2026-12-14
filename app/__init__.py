@@ -15,10 +15,6 @@ db = SQLAlchemy()
 login_manager = LoginManager()
 csrf = CSRFProtect()
 
-# NAMJERNA GREŠKA 8 (v1): tajni ključ i lozinka baze zapisani u kodu
-SECRET_KEY = "9f4c2a7e1b8d3f60c5a2e9b7d4f1a8c3e6b0d2f5a9c7e4b1d8f3a6c0e2b5d9f7"
-APP_DB_PASSWORD = "Portal-App-2024-v1"
-
 
 class ActionForm(FlaskForm):
     """Prazna forma za gumbe koji šalju POST (odjava, brisanje): nosi samo CSRF token."""
@@ -30,9 +26,9 @@ def create_app(overrides=None):
     db_host = os.environ.get("DB_HOST", "db")
     db_name = os.environ.get("DB_NAME", "portal")
     app.config.update(
-        SECRET_KEY=SECRET_KEY,
+        SECRET_KEY=os.environ["SECRET_KEY"],         # bez ključa aplikacija se ne pokreće (Z-06)
         SQLALCHEMY_DATABASE_URI=(
-            f"postgresql+psycopg://portal_app:{quote(APP_DB_PASSWORD, safe='')}"
+            f"postgresql+psycopg://portal_app:{quote(os.environ['APP_DB_PASSWORD'], safe='')}"
             f"@{db_host}:5432/{db_name}"
         ),
         SESSION_COOKIE_SECURE=True,
