@@ -1,0 +1,8 @@
+# Gitleaks: zadana pravila + izuzeće za izvještaje alata.
+# reports/ sadrži izlaze skenera koji citiraju pronađene nalaze (lažno pozitivni).
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "izvještaji alata (reports/)"
+paths = ['''^reports/''']

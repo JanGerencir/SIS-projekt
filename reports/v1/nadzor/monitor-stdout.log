@@ -1,0 +1,3 @@
+Nadzor pokrenut: /var/log/portal/security.log -> /var/log/alerts/alerts.log
+ALARM {"ts": "2026-12-14T20:32:07+00:00", "event_ts": "2026-12-14T20:32:07+00:00", "rule": "a", "opis": "5 ili više neuspjelih prijava s iste IP adrese u 1 minuti", "ip": "172.19.0.1", "count": 5, "path": "/prijava"}
+ALARM {"ts": "2026-12-14T20:32:08+00:00", "event_ts": "2026-12-14T20:32:07+00:00", "rule": "b", "opis": "10 ili više odbijenih pristupa istog korisnika u 5 minuta", "user": "klijent1", "count": 10, "path": "/admin/korisnici"}

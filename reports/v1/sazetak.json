@@ -1,0 +1,150 @@
+[
+ {
+  "alat": "Gitleaks",
+  "izvjestaj": "povijest Gita",
+  "ukupno": 8,
+  "po_ozbiljnosti": {
+   "curl-auth-user": 3,
+   "generic-api-key": 5
+  }
+ },
+ {
+  "alat": "Semgrep",
+  "izvjestaj": "kod",
+  "ukupno": 10,
+  "po_ozbiljnosti": {
+   "MEDIUM": 4,
+   "WARNING": 5,
+   "ERROR": 1
+  }
+ },
+ {
+  "alat": "Bandit",
+  "izvjestaj": "kod",
+  "ukupno": 7,
+  "po_ozbiljnosti": {
+   "LOW": 3,
+   "HIGH": 1,
+   "MEDIUM": 3
+  }
+ },
+ {
+  "alat": "Trivy",
+  "izvjestaj": "requirements",
+  "ukupno": 8,
+  "po_ozbiljnosti": {
+   "LOW": 1,
+   "HIGH": 1,
+   "MEDIUM": 6
+  }
+ },
+ {
+  "alat": "Trivy",
+  "izvjestaj": "Docker slika",
+  "ukupno": 198,
+  "po_ozbiljnosti": {
+   "LOW": 69,
+   "HIGH": 48,
+   "MEDIUM": 65,
+   "UNKNOWN": 16
+  }
+ },
+ {
+  "alat": "Trivy",
+  "izvjestaj": "Dockerfile",
+  "ukupno": 0,
+  "po_ozbiljnosti": {}
+ },
+ {
+  "alat": "ZAP",
+  "izvjestaj": "baseline",
+  "ukupno": 10,
+  "po_ozbiljnosti": {
+   "Medium": 1,
+   "Low": 2,
+   "Informational": 7
+  }
+ },
+ {
+  "alat": "ZAP",
+  "izvjestaj": "aktivni A, bez prijave",
+  "ukupno": 6,
+  "po_ozbiljnosti": {
+   "Medium": 1,
+   "Informational": 5
+  }
+ },
+ {
+  "alat": "ZAP",
+  "izvjestaj": "aktivni B, administrator",
+  "ukupno": 7,
+  "po_ozbiljnosti": {
+   "High": 2,
+   "Medium": 1,
+   "Informational": 4
+  }
+ },
+ {
+  "alat": "SonarQube",
+  "izvjestaj": "problemi (pipeline)",
+  "ukupno": 34,
+  "po_ozbiljnosti": {
+   "VULNERABILITY/MAJOR": 11,
+   "CODE_SMELL/MAJOR": 18,
+   "BUG/MAJOR": 2,
+   "VULNERABILITY/CRITICAL": 2,
+   "VULNERABILITY/BLOCKER": 1
+  }
+ },
+ {
+  "alat": "SonarQube",
+  "izvjestaj": "security hotspots",
+  "ukupno": 0,
+  "po_ozbiljnosti": {}
+ },
+ {
+  "alat": "Dependabot",
+  "izvjestaj": "otvoreni alerti (jedinstveni)",
+  "ukupno": 8,
+  "po_ozbiljnosti": {
+   "medium": 6,
+   "low": 1,
+   "high": 1
+  }
+ },
+ {
+  "alat": "pytest",
+  "izvjestaj": "testovi",
+  "ukupno": 94,
+  "po_ozbiljnosti": {
+   "pao": 36,
+   "prošao": 58
+  }
+ },
+ {
+  "alat": "Skripte napada",
+  "izvjestaj": "9 napada",
+  "ukupno": 9,
+  "po_ozbiljnosti": {
+   "RANJIVO": 9
+  }
+ },
+ {
+  "alat": "Ručni testovi",
+  "izvjestaj": "WSTG (curl)",
+  "ukupno": 27,
+  "po_ozbiljnosti": {
+   "prošao": 13,
+   "pao": 14
+  }
+ },
+ {
+  "alat": "Nadzor",
+  "izvjestaj": "alarmi",
+  "ukupno": 2,
+  "po_ozbiljnosti": {
+   "pravilo a": 1,
+   "pravilo b": 1
+  }
+ }
+]

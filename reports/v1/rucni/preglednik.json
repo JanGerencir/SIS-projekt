@@ -1,0 +1,38 @@
+[
+ {
+  "id": "P-01",
+  "wstg": "WSTG-INPV-01",
+  "opis": "reflektirani XSS u pretrazi (<script>)",
+  "u_kodu": true,
+  "u_pregledniku": false,
+  "csp_blokirao": true,
+  "napomena": ""
+ },
+ {
+  "id": "P-02",
+  "wstg": "WSTG-INPV-02",
+  "opis": "pohranjeni XSS u opisu projekta (onerror)",
+  "u_kodu": true,
+  "u_pregledniku": false,
+  "csp_blokirao": true,
+  "napomena": ""
+ },
+ {
+  "id": "P-03",
+  "wstg": "WSTG-INPV-02, WSTG-BUSL-09",
+  "opis": "XSS + upload JS-a: <script src> s istog izvora",
+  "u_kodu": true,
+  "u_pregledniku": true,
+  "csp_blokirao": false,
+  "napomena": "upload JS-a prihvaćen"
+ },
+ {
+  "id": "P-04",
+  "wstg": "WSTG-SESS-05",
+  "opis": "CSRF: forma s drugog sjedišta (http://napadac)",
+  "u_kodu": null,
+  "u_pregledniku": false,
+  "csp_blokirao": false,
+  "napomena": "kolačić SameSite=Lax; preglednik završio na /prijava?next=%2Fprojekti%2F1%2Furedi"
+ }
+]

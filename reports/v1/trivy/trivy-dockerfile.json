@@ -1,0 +1,51 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a27606-0343-7716-ad49-799601812021",
+  "CreatedAt": "2026-12-14T19:27:15.267465886Z",
+  "ArtifactID": "sha256:47b1c9ce0965f5dcb7af940a72b6a2e5045c63da031b91c587f415966b72fd1e",
+  "ArtifactName": "/src",
+  "ArtifactType": "repository",
+  "Metadata": {
+    "RepoURL": "https://github.com/JanGerencir/SIS-projekt.git",
+    "Branch": "main",
+    "Tags": [
+      "v1-ranjiva"
+    ],
+    "Commit": "d2554fbd9a5a55ffd0e14b231d3ba8db50d9a4a0",
+    "CommitMsg": "Pipeline sigurnosnih provjera, sigurnosni testovi i skripte napada",
+    "Author": "Jan Gerenčir \u003cjgerencir21@foi.hr\u003e",
+    "Committer": "Jan Gerenčir \u003cjgerencir21@foi.hr\u003e"
+  },
+  "Results": [
+    {
+      "Target": "Dockerfile",
+      "Class": "config",
+      "Type": "dockerfile",
+      "MisconfSummary": {
+        "Successes": 27,
+        "Failures": 0
+      }
+    },
+    {
+      "Target": "monitor/Dockerfile",
+      "Class": "config",
+      "Type": "dockerfile",
+      "MisconfSummary": {
+        "Successes": 27,
+        "Failures": 0
+      }
+    },
+    {
+      "Target": "tests/Dockerfile",
+      "Class": "config",
+      "Type": "dockerfile",
+      "MisconfSummary": {
+        "Successes": 27,
+        "Failures": 0
+      }
+    }
+  ]
+}

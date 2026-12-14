@@ -1,0 +1,21 @@
+{"ts": "2026-12-14T20:32:07+00:00", "event": "login_failed", "outcome": "failure", "user": null, "ip": "172.19.0.1", "path": "/prijava", "username": "napadac1"}
+{"ts": "2026-12-14T20:32:07+00:00", "event": "login_failed", "outcome": "failure", "user": null, "ip": "172.19.0.1", "path": "/prijava", "username": "napadac2"}
+{"ts": "2026-12-14T20:32:07+00:00", "event": "login_failed", "outcome": "failure", "user": null, "ip": "172.19.0.1", "path": "/prijava", "username": "napadac3"}
+{"ts": "2026-12-14T20:32:07+00:00", "event": "login_failed", "outcome": "failure", "user": null, "ip": "172.19.0.1", "path": "/prijava", "username": "napadac4"}
+{"ts": "2026-12-14T20:32:07+00:00", "event": "login_failed", "outcome": "failure", "user": null, "ip": "172.19.0.1", "path": "/prijava", "username": "napadac5"}
+{"ts": "2026-12-14T20:32:07+00:00", "event": "login_blocked", "outcome": "denied", "user": null, "ip": "172.19.0.1", "path": "/prijava", "username": "napadac6"}
+{"ts": "2026-12-14T20:32:07+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "172.19.0.1", "path": "/prijava"}
+{"ts": "2026-12-14T20:32:07+00:00", "event": "access_denied", "outcome": "denied", "user": "klijent1", "ip": "172.19.0.1", "path": "/admin/korisnici", "reason": "uloga"}
+{"ts": "2026-12-14T20:32:07+00:00", "event": "access_denied", "outcome": "denied", "user": "klijent1", "ip": "172.19.0.1", "path": "/admin/korisnici", "reason": "uloga"}
+{"ts": "2026-12-14T20:32:07+00:00", "event": "access_denied", "outcome": "denied", "user": "klijent1", "ip": "172.19.0.1", "path": "/admin/korisnici", "reason": "uloga"}
+{"ts": "2026-12-14T20:32:07+00:00", "event": "access_denied", "outcome": "denied", "user": "klijent1", "ip": "172.19.0.1", "path": "/admin/korisnici", "reason": "uloga"}
+{"ts": "2026-12-14T20:32:07+00:00", "event": "access_denied", "outcome": "denied", "user": "klijent1", "ip": "172.19.0.1", "path": "/admin/korisnici", "reason": "uloga"}
+{"ts": "2026-12-14T20:32:07+00:00", "event": "access_denied", "outcome": "denied", "user": "klijent1", "ip": "172.19.0.1", "path": "/admin/korisnici", "reason": "uloga"}
+{"ts": "2026-12-14T20:32:07+00:00", "event": "access_denied", "outcome": "denied", "user": "klijent1", "ip": "172.19.0.1", "path": "/admin/korisnici", "reason": "uloga"}
+{"ts": "2026-12-14T20:32:07+00:00", "event": "access_denied", "outcome": "denied", "user": "klijent1", "ip": "172.19.0.1", "path": "/admin/korisnici", "reason": "uloga"}
+{"ts": "2026-12-14T20:32:07+00:00", "event": "access_denied", "outcome": "denied", "user": "klijent1", "ip": "172.19.0.1", "path": "/admin/korisnici", "reason": "uloga"}
+{"ts": "2026-12-14T20:32:07+00:00", "event": "access_denied", "outcome": "denied", "user": "klijent1", "ip": "172.19.0.1", "path": "/admin/korisnici", "reason": "uloga"}
+{"ts": "2026-12-14T20:32:07+00:00", "event": "access_denied", "outcome": "denied", "user": "klijent1", "ip": "172.19.0.1", "path": "/admin/korisnici", "reason": "uloga"}
+{"ts": "2026-12-14T20:32:08+00:00", "event": "upload", "outcome": "success", "user": "klijent1", "ip": "172.19.0.1", "path": "/projekti/1/dokumenti", "document": 1, "project": 1}
+{"ts": "2026-12-14T20:32:08+00:00", "event": "login_success", "outcome": "success", "user": "voditelj", "ip": "172.19.0.1", "path": "/prijava"}
+{"ts": "2026-12-14T20:32:08+00:00", "event": "document_deleted", "outcome": "success", "user": "voditelj", "ip": "172.19.0.1", "path": "/dokumenti/1/obrisi", "document": 1, "project": 1}

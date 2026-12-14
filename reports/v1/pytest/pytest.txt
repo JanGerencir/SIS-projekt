@@ -1,0 +1,1496 @@
+ Network sis-projekt-test_test Creating 
+ Network sis-projekt-test_test Created 
+ Container sis-projekt-test-test-db-1 Creating 
+ Container sis-projekt-test-test-db-1 Created 
+ Container sis-projekt-test-test-db-1 Starting 
+ Container sis-projekt-test-test-db-1 Started 
+ Container sis-projekt-test-test-db-1 Waiting 
+ Container sis-projekt-test-test-db-1 Healthy 
+ Container sis-projekt-test-tests-run-202ee1375361 Creating 
+ Container sis-projekt-test-tests-run-202ee1375361 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /src
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collected 94 items
+
+tests/test_access.py ..FF..F.F.FF.......                                 [ 20%]
+tests/test_auth.py FF.F.......F.F..........                              [ 45%]
+tests/test_config.py FFFF..F...                                          [ 56%]
+tests/test_documents.py FFFFFFF.FF                                       [ 67%]
+tests/test_input_output.py .FFF.FFFFFFFF.....                            [ 86%]
+tests/test_logging.py .....                                              [ 91%]
+tests/test_monitor.py ........                                           [100%]
+
+=================================== FAILURES ===================================
+_____________ test_prikaz_projekta_po_vlasnistvu[klijent1-p2-404] ______________
+
+login_as = <function login_as.<locals>._login at 0xffff82cadf80>
+data = {'users': {'admin1': 1, 'voditelj': 2, 'voditelj2': 3, 'klijent1': 4, ...}, 'projects': {'p1': 1, 'p2': 2, 'p3': 3}}
+user = 'klijent1', project = 'p2', expected = 404
+
+    @pytest.mark.parametrize("user,project,expected", [
+        ("klijent1", "p1", 200), ("klijent1", "p2", 404), ("klijent1", "p3", 404),
+        ("voditelj", "p1", 200), ("voditelj", "p3", 200), ("voditelj", "p2", 404),
+        ("admin1", "p2", 200),
+    ])
+    def test_prikaz_projekta_po_vlasnistvu(login_as, data, user, project, expected):
+        c = login_as(user)
+>       assert c.get(f"/projekti/{data['projects'][project]}").status_code == expected
+E       AssertionError: assert 200 == 404
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = get('/projekti/2')
+E        +      where get = <conftest.PortalClient object at 0xffff82e0c690>.get
+
+tests/test_access.py:48: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:20+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+_____________ test_prikaz_projekta_po_vlasnistvu[klijent1-p3-404] ______________
+
+login_as = <function login_as.<locals>._login at 0xffff82b03560>
+data = {'users': {'admin1': 1, 'voditelj': 2, 'voditelj2': 3, 'klijent1': 4, ...}, 'projects': {'p1': 1, 'p2': 2, 'p3': 3}}
+user = 'klijent1', project = 'p3', expected = 404
+
+    @pytest.mark.parametrize("user,project,expected", [
+        ("klijent1", "p1", 200), ("klijent1", "p2", 404), ("klijent1", "p3", 404),
+        ("voditelj", "p1", 200), ("voditelj", "p3", 200), ("voditelj", "p2", 404),
+        ("admin1", "p2", 200),
+    ])
+    def test_prikaz_projekta_po_vlasnistvu(login_as, data, user, project, expected):
+        c = login_as(user)
+>       assert c.get(f"/projekti/{data['projects'][project]}").status_code == expected
+E       AssertionError: assert 200 == 404
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = get('/projekti/3')
+E        +      where get = <conftest.PortalClient object at 0xffff82c0f6f0>.get
+
+tests/test_access.py:48: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:20+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+_____________ test_prikaz_projekta_po_vlasnistvu[voditelj-p2-404] ______________
+
+login_as = <function login_as.<locals>._login at 0xffff82a51080>
+data = {'users': {'admin1': 1, 'voditelj': 2, 'voditelj2': 3, 'klijent1': 4, ...}, 'projects': {'p1': 1, 'p2': 2, 'p3': 3}}
+user = 'voditelj', project = 'p2', expected = 404
+
+    @pytest.mark.parametrize("user,project,expected", [
+        ("klijent1", "p1", 200), ("klijent1", "p2", 404), ("klijent1", "p3", 404),
+        ("voditelj", "p1", 200), ("voditelj", "p3", 200), ("voditelj", "p2", 404),
+        ("admin1", "p2", 200),
+    ])
+    def test_prikaz_projekta_po_vlasnistvu(login_as, data, user, project, expected):
+        c = login_as(user)
+>       assert c.get(f"/projekti/{data['projects'][project]}").status_code == expected
+E       AssertionError: assert 200 == 404
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = get('/projekti/2')
+E        +      where get = <conftest.PortalClient object at 0xffff82a498c0>.get
+
+tests/test_access.py:48: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:20+00:00", "event": "login_success", "outcome": "success", "user": "voditelj", "ip": "198.51.100.10", "path": "/prijava"}
+______________ test_tudji_i_nepostojeci_projekt_daju_isti_odgovor ______________
+
+login_as = <function login_as.<locals>._login at 0xffff82c2cfe0>
+data = {'users': {'admin1': 1, 'voditelj': 2, 'voditelj2': 3, 'klijent1': 4, ...}, 'projects': {'p1': 1, 'p2': 2, 'p3': 3}}
+
+    def test_tudji_i_nepostojeci_projekt_daju_isti_odgovor(login_as, data):
+        c = login_as("klijent1")
+>       assert c.get(f"/projekti/{data['projects']['p2']}").status_code == 404
+E       AssertionError: assert 200 == 404
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = get('/projekti/2')
+E        +      where get = <conftest.PortalClient object at 0xffff82bb9150>.get
+
+tests/test_access.py:53: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:21+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+___________________ test_tudji_dokument_se_ne_moze_preuzeti ____________________
+
+app = <Flask 'app'>
+login_as = <function login_as.<locals>._login at 0xffff829351c0>
+data = {'users': {'admin1': 1, 'voditelj': 2, 'voditelj2': 3, 'klijent1': 4, ...}, 'projects': {'p1': 1, 'p2': 2, 'p3': 3}}
+
+    def test_tudji_dokument_se_ne_moze_preuzeti(app, login_as, data):
+        doc_id = _add_document(app, data)
+        assert login_as("klijent1").get(f"/dokumenti/{doc_id}").status_code == 404
+        assert login_as("voditelj").get(f"/dokumenti/{doc_id}").status_code == 404
+>       assert login_as("klijent2").get(f"/dokumenti/{doc_id}").status_code == 200
+E       AssertionError: assert 404 == 200
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [404 NOT FOUND]> = get('/dokumenti/1')
+E        +      where get = <conftest.PortalClient object at 0xffff82d37930>.get
+E        +        where <conftest.PortalClient object at 0xffff82d37930> = <function login_as.<locals>._login at 0xffff829351c0>('klijent2')
+
+tests/test_access.py:79: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:21+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:21+00:00", "event": "download", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/dokumenti/1", "document": 1}
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:21+00:00", "event": "login_success", "outcome": "success", "user": "voditelj", "ip": "198.51.100.10", "path": "/prijava"}
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:21+00:00", "event": "download", "outcome": "success", "user": "voditelj", "ip": "198.51.100.10", "path": "/dokumenti/1", "document": 1}
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:21+00:00", "event": "login_success", "outcome": "success", "user": "klijent2", "ip": "198.51.100.10", "path": "/prijava"}
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:21+00:00", "event": "download", "outcome": "success", "user": "klijent2", "ip": "198.51.100.10", "path": "/dokumenti/1", "document": 1}
+_______________________ test_odbijen_pristup_se_biljezi ________________________
+
+app = <Flask 'app'>
+login_as = <function login_as.<locals>._login at 0xffff829925c0>
+data = {'users': {'admin1': 1, 'voditelj': 2, 'voditelj2': 3, 'klijent1': 4, ...}, 'projects': {'p1': 1, 'p2': 2, 'p3': 3}}
+
+    def test_odbijen_pristup_se_biljezi(app, login_as, data):
+        login_as("klijent1").get(f"/projekti/{data['projects']['p2']}")
+        events = [e for e in security_events(app) if e["event"] == "access_denied"]
+>       assert events and events[-1]["user"] == "klijent1"
+E       assert ([])
+
+tests/test_access.py:85: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:21+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+_____________ test_lozinka_se_hashira_scryptom_s_parametrima_owasp _____________
+
+    def test_lozinka_se_hashira_scryptom_s_parametrima_owasp():
+        h = hash_password("Neka-dobra-lozinka-1")
+>       assert h.startswith("scrypt:32768:8:3$"), h
+E       AssertionError: 06d4b64b20c29fd3cd6ca68398214ea0
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0xffff82ccdb60>('scrypt:32768:8:3$')
+E        +    where <built-in method startswith of str object at 0xffff82ccdb60> = '06d4b64b20c29fd3cd6ca68398214ea0'.startswith
+
+tests/test_auth.py:16: AssertionError
+_______________ test_isti_password_daje_razlicit_hash_zbog_soli ________________
+
+    def test_isti_password_daje_razlicit_hash_zbog_soli():
+>       assert hash_password("Neka-dobra-lozinka-1") != hash_password("Neka-dobra-lozinka-1")
+E       AssertionError: assert '06d4b64b20c29fd3cd6ca68398214ea0' != '06d4b64b20c29fd3cd6ca68398214ea0'
+E        +  where '06d4b64b20c29fd3cd6ca68398214ea0' = hash_password('Neka-dobra-lozinka-1')
+E        +  and   '06d4b64b20c29fd3cd6ca68398214ea0' = hash_password('Neka-dobra-lozinka-1')
+
+tests/test_auth.py:20: AssertionError
+________________________ test_lozinke_u_bazi_su_scrypt _________________________
+
+app = <Flask 'app'>
+data = {'users': {'admin1': 1, 'voditelj': 2, 'voditelj2': 3, 'klijent1': 4, ...}, 'projects': {'p1': 1, 'p2': 2, 'p3': 3}}
+
+    def test_lozinke_u_bazi_su_scrypt(app, data):
+        with app.app_context():
+            hashes = db.session.scalars(db.select(User.password_hash)).all()
+>       assert hashes and all(h.startswith("scrypt:") for h in hashes)
+E       AssertionError: assert (['cdf40d9e8e5e8b57b4c8dfefa67358e1', 'cbd3838990be3ec71476fc3605815bca', '963e8e14edeefbb654b2538891aa4f7b', '6ba7cf53b931f2d17b7caa14013bef20', '0fd9833a9f0f2a65b4912240bcb2e439'] and False)
+E        +  where False = all(<generator object test_lozinke_u_bazi_su_scrypt.<locals>.<genexpr> at 0xffff82bdd220>)
+
+tests/test_auth.py:32: AssertionError
+______________________ test_seed_ne_stvara_administratora ______________________
+
+app = <Flask 'app'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffff82c0f5c0>
+
+    def test_seed_ne_stvara_administratora(app, monkeypatch):
+        for name in ("VODITELJ", "KLIJENT1", "KLIJENT2"):
+            monkeypatch.setenv(f"SEED_{name}_PASSWORD", f"Seed-lozinka-{name.lower()}-x")
+        result = app.test_cli_runner().invoke(args=["seed"])
+        assert result.exit_code == 0, result.output
+        with app.app_context():
+            admins = db.session.scalars(db.select(User).where(User.role == "administrator")).all()
+>       assert admins == [], "seed ne smije stvarati zadani administratorski račun"
+E       AssertionError: seed ne smije stvarati zadani administratorski račun
+E       assert [<User 4>] == []
+E         
+E         Left contains one more item: <User 4>
+E         Use -v to get more diff
+
+tests/test_auth.py:58: AssertionError
+___________________ test_create_admin_stvara_administratora ____________________
+
+app = <Flask 'app'>
+
+    def test_create_admin_stvara_administratora(app):
+        result = app.test_cli_runner().invoke(
+            args=["create-admin", "--username", "sef"],
+            input="Sef-portala-lozinka\nSef-portala-lozinka\n")
+        assert result.exit_code == 0, result.output
+        with app.app_context():
+            user = db.session.scalar(db.select(User).where(User.username == "sef"))
+>       assert user.role == "administrator" and user.password_hash.startswith("scrypt:")
+E       AssertionError: assert ('administrator' == 'administrator'
+E         
+E           administrator and False)
+E        +  where False = <built-in method startswith of str object at 0xffff82a04d50>('scrypt:')
+E        +    where <built-in method startswith of str object at 0xffff82a04d50> = '2e02efca7e610fd9ec1643c8f35e5d9f'.startswith
+E        +      where '2e02efca7e610fd9ec1643c8f35e5d9f' = <User 1>.password_hash
+
+tests/test_auth.py:76: AssertionError
+_____________________ test_secret_key_dolazi_iz_okruzenja ______________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffff829eda70>
+dirs = {'UPLOAD_DIR': '/tmp/pytest-of-tester/pytest-0/test_secret_key_dolazi_iz_okru0/uploads', 'LOG_DIR': '/tmp/pytest-of-tester/pytest-0/test_secret_key_dolazi_iz_okru0/logs'}
+
+    def test_secret_key_dolazi_iz_okruzenja(monkeypatch, dirs):
+        from app import create_app
+        key = "ab" * 32
+        monkeypatch.setenv("SECRET_KEY", key)
+        app = create_app(dirs)
+>       assert app.config["SECRET_KEY"] == key
+E       AssertionError: assert '9f4c2a7e1b8d...3a6c0e2b5d9f7' == 'abababababab...babababababab'
+E         
+E         - abababababababababababababababababababababababababababababababab
+E         + 9f4c2a7e1b8d3f60c5a2e9b7d4f1a8c3e6b0d2f5a9c7e4b1d8f3a6c0e2b5d9f7
+
+tests/test_config.py:17: AssertionError
+_________________ test_bez_secret_key_aplikacija_se_ne_pokrece _________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffff828b60f0>
+dirs = {'UPLOAD_DIR': '/tmp/pytest-of-tester/pytest-0/test_bez_secret_key_aplikacija0/uploads', 'LOG_DIR': '/tmp/pytest-of-tester/pytest-0/test_bez_secret_key_aplikacija0/logs'}
+
+    def test_bez_secret_key_aplikacija_se_ne_pokrece(monkeypatch, dirs):
+        from app import create_app
+        monkeypatch.delenv("SECRET_KEY", raising=False)
+>       with pytest.raises(KeyError):
+             ^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE KeyError
+
+tests/test_config.py:23: Failed
+____________________ test_lozinka_baze_dolazi_iz_okruzenja _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffff82891bf0>
+dirs = {'UPLOAD_DIR': '/tmp/pytest-of-tester/pytest-0/test_lozinka_baze_dolazi_iz_ok0/uploads', 'LOG_DIR': '/tmp/pytest-of-tester/pytest-0/test_lozinka_baze_dolazi_iz_ok0/logs'}
+
+    def test_lozinka_baze_dolazi_iz_okruzenja(monkeypatch, dirs):
+        from app import create_app
+        monkeypatch.setenv("APP_DB_PASSWORD", "lozinka-iz-okruzenja-123")
+        app = create_app(dirs)
+>       assert "lozinka-iz-okruzenja-123" in app.config["SQLALCHEMY_DATABASE_URI"]
+E       AssertionError: assert 'lozinka-iz-okruzenja-123' in 'postgresql+psycopg://portal_app:Portal-App-2024-v1@db:5432/portal'
+
+tests/test_config.py:31: AssertionError
+____________________________ test_u_kodu_nema_tajni ____________________________
+
+    def test_u_kodu_nema_tajni():
+        pattern = re.compile(r"""(SECRET_KEY|PASSWORD)\s*=\s*["'][^"'$]{8,}["']""")
+        for path in list((ROOT / "app").rglob("*.py")) + list((ROOT / "db").rglob("*.sh")):
+            for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+>               assert not pattern.search(line), f"{path.relative_to(ROOT)}:{n}: {line.strip()}"
+E               AssertionError: app/cli.py:14: DEFAULT_ADMIN_PASSWORD = "TechNova2024!"
+E               assert not <re.Match object; span=(14, 40), match='PASSWORD = "TechNova2024!"'>
+E                +  where <re.Match object; span=(14, 40), match='PASSWORD = "TechNova2024!"'> = <built-in method search of re.Pattern object at 0xaaaaf3556440>('DEFAULT_ADMIN_PASSWORD = "TechNova2024!"')
+E                +    where <built-in method search of re.Pattern object at 0xaaaaf3556440> = re.compile('(SECRET_KEY|PASSWORD)\\s*=\\s*["\'][^"\'$]{8,}["\']').search
+
+tests/test_config.py:38: AssertionError
+_________________ test_pokretanje_gunicornom_bez_debug_nacina __________________
+
+    def test_pokretanje_gunicornom_bez_debug_nacina():
+        dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
+        cmd = [line for line in dockerfile.splitlines() if line.startswith("CMD")]
+>       assert cmd and "gunicorn" in cmd[-1], f"CMD: {cmd}"
+E       AssertionError: CMD: ['CMD ["python", "run.py"]']
+E       assert (['CMD ["python", "run.py"]'] and 'gunicorn' in 'CMD ["python", "run.py"]')
+
+tests/test_config.py:63: AssertionError
+_________ test_ispravan_pdf_se_sprema_pod_uuid_imenom_izvan_web_roota __________
+
+app = <Flask 'app'>
+login_as = <function login_as.<locals>._login at 0xffff829344a0>
+data = {'users': {'admin1': 1, 'voditelj': 2, 'voditelj2': 3, 'klijent1': 4, ...}, 'projects': {'p1': 1, 'p2': 2, 'p3': 3}}
+
+    def test_ispravan_pdf_se_sprema_pod_uuid_imenom_izvan_web_roota(app, login_as, data):
+        c = login_as("klijent1")
+>       resp = _upload(c, data["projects"]["p1"], PDF, "Moj ugovor.pdf", "application/pdf")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_documents.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_documents.py:14: in _upload
+    return client.form_post(
+tests/conftest.py:124: in form_post
+    return self.post(post_path or form_path, data=payload, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:115: in post
+    return self.client.post(path, base_url="https://localhost",
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1165: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/testing.py:235: in open
+    response = super().open(
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1114: in open
+    response = self.run_wsgi_app(request.environ, buffered=buffered)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:986: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1262: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1498: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/middleware/proxy_fix.py:182: in __call__
+    return self.app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1476: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1473: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:882: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:880: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:865: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask_login/utils.py:290: in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/documents.py:54: in upload
+    save_pdf(form.file.data, project)
+app/documents.py:34: in save_pdf
+    os.makedirs(upload_dir(), exist_ok=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = '/src/app/static/uploads', mode = 511, exist_ok = True
+
+>   ???
+E   OSError: [Errno 30] Read-only file system: '/src/app/static/uploads'
+
+<frozen os>:228: OSError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:22+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+_ test_nedopustena_datoteka_se_odbija[<html><script>alert(1)</script></html>-stranica.html-text/html] _
+
+app = <Flask 'app'>
+login_as = <function login_as.<locals>._login at 0xffff826eba60>
+data = {'users': {'admin1': 1, 'voditelj': 2, 'voditelj2': 3, 'klijent1': 4, ...}, 'projects': {'p1': 1, 'p2': 2, 'p3': 3}}
+content = b'<html><script>alert(1)</script></html>', filename = 'stranica.html'
+mimetype = 'text/html'
+
+    @pytest.mark.parametrize("content,filename,mimetype", [
+        (b"<html><script>alert(1)</script></html>", "stranica.html", "text/html"),
+        (b"<svg onload=alert(1)>", "slika.svg", "image/svg+xml"),
+        (b"<html>nije pdf</html>", "lazni.pdf", "application/pdf"),         # bez potpisa %PDF-
+        (PDF, "ugovor.pdf", "text/html"),                                    # krivi MIME tip
+        (PDF, "ugovor.html", "application/pdf"),                             # kriva ekstenzija
+    ])
+    def test_nedopustena_datoteka_se_odbija(app, login_as, data, content, filename, mimetype):
+        c = login_as("klijent1")
+>       resp = _upload(c, data["projects"]["p1"], content, filename, mimetype)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_documents.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_documents.py:14: in _upload
+    return client.form_post(
+tests/conftest.py:124: in form_post
+    return self.post(post_path or form_path, data=payload, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:115: in post
+    return self.client.post(path, base_url="https://localhost",
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1165: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/testing.py:235: in open
+    response = super().open(
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1114: in open
+    response = self.run_wsgi_app(request.environ, buffered=buffered)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:986: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1262: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1498: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/middleware/proxy_fix.py:182: in __call__
+    return self.app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1476: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1473: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:882: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:880: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:865: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask_login/utils.py:290: in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/documents.py:54: in upload
+    save_pdf(form.file.data, project)
+app/documents.py:34: in save_pdf
+    os.makedirs(upload_dir(), exist_ok=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = '/src/app/static/uploads', mode = 511, exist_ok = True
+
+>   ???
+E   OSError: [Errno 30] Read-only file system: '/src/app/static/uploads'
+
+<frozen os>:228: OSError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:22+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+_ test_nedopustena_datoteka_se_odbija[<svg onload=alert(1)>-slika.svg-image/svg+xml] _
+
+app = <Flask 'app'>
+login_as = <function login_as.<locals>._login at 0xffff827af600>
+data = {'users': {'admin1': 1, 'voditelj': 2, 'voditelj2': 3, 'klijent1': 4, ...}, 'projects': {'p1': 1, 'p2': 2, 'p3': 3}}
+content = b'<svg onload=alert(1)>', filename = 'slika.svg'
+mimetype = 'image/svg+xml'
+
+    @pytest.mark.parametrize("content,filename,mimetype", [
+        (b"<html><script>alert(1)</script></html>", "stranica.html", "text/html"),
+        (b"<svg onload=alert(1)>", "slika.svg", "image/svg+xml"),
+        (b"<html>nije pdf</html>", "lazni.pdf", "application/pdf"),         # bez potpisa %PDF-
+        (PDF, "ugovor.pdf", "text/html"),                                    # krivi MIME tip
+        (PDF, "ugovor.html", "application/pdf"),                             # kriva ekstenzija
+    ])
+    def test_nedopustena_datoteka_se_odbija(app, login_as, data, content, filename, mimetype):
+        c = login_as("klijent1")
+>       resp = _upload(c, data["projects"]["p1"], content, filename, mimetype)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_documents.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_documents.py:14: in _upload
+    return client.form_post(
+tests/conftest.py:124: in form_post
+    return self.post(post_path or form_path, data=payload, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:115: in post
+    return self.client.post(path, base_url="https://localhost",
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1165: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/testing.py:235: in open
+    response = super().open(
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1114: in open
+    response = self.run_wsgi_app(request.environ, buffered=buffered)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:986: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1262: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1498: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/middleware/proxy_fix.py:182: in __call__
+    return self.app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1476: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1473: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:882: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:880: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:865: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask_login/utils.py:290: in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/documents.py:54: in upload
+    save_pdf(form.file.data, project)
+app/documents.py:34: in save_pdf
+    os.makedirs(upload_dir(), exist_ok=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = '/src/app/static/uploads', mode = 511, exist_ok = True
+
+>   ???
+E   OSError: [Errno 30] Read-only file system: '/src/app/static/uploads'
+
+<frozen os>:228: OSError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:22+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+_ test_nedopustena_datoteka_se_odbija[<html>nije pdf</html>-lazni.pdf-application/pdf] _
+
+app = <Flask 'app'>
+login_as = <function login_as.<locals>._login at 0xffff82936d40>
+data = {'users': {'admin1': 1, 'voditelj': 2, 'voditelj2': 3, 'klijent1': 4, ...}, 'projects': {'p1': 1, 'p2': 2, 'p3': 3}}
+content = b'<html>nije pdf</html>', filename = 'lazni.pdf'
+mimetype = 'application/pdf'
+
+    @pytest.mark.parametrize("content,filename,mimetype", [
+        (b"<html><script>alert(1)</script></html>", "stranica.html", "text/html"),
+        (b"<svg onload=alert(1)>", "slika.svg", "image/svg+xml"),
+        (b"<html>nije pdf</html>", "lazni.pdf", "application/pdf"),         # bez potpisa %PDF-
+        (PDF, "ugovor.pdf", "text/html"),                                    # krivi MIME tip
+        (PDF, "ugovor.html", "application/pdf"),                             # kriva ekstenzija
+    ])
+    def test_nedopustena_datoteka_se_odbija(app, login_as, data, content, filename, mimetype):
+        c = login_as("klijent1")
+>       resp = _upload(c, data["projects"]["p1"], content, filename, mimetype)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_documents.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_documents.py:14: in _upload
+    return client.form_post(
+tests/conftest.py:124: in form_post
+    return self.post(post_path or form_path, data=payload, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:115: in post
+    return self.client.post(path, base_url="https://localhost",
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1165: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/testing.py:235: in open
+    response = super().open(
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1114: in open
+    response = self.run_wsgi_app(request.environ, buffered=buffered)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:986: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1262: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1498: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/middleware/proxy_fix.py:182: in __call__
+    return self.app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1476: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1473: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:882: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:880: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:865: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask_login/utils.py:290: in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/documents.py:54: in upload
+    save_pdf(form.file.data, project)
+app/documents.py:34: in save_pdf
+    os.makedirs(upload_dir(), exist_ok=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = '/src/app/static/uploads', mode = 511, exist_ok = True
+
+>   ???
+E   OSError: [Errno 30] Read-only file system: '/src/app/static/uploads'
+
+<frozen os>:228: OSError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:22+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+_ test_nedopustena_datoteka_se_odbija[%PDF-1.4\n% testni ugovor\n1 0 obj <<>> endobj\ntrailer <<>>\n%%EOF\n-ugovor.pdf-text/html] _
+
+app = <Flask 'app'>
+login_as = <function login_as.<locals>._login at 0xffff82a39a80>
+data = {'users': {'admin1': 1, 'voditelj': 2, 'voditelj2': 3, 'klijent1': 4, ...}, 'projects': {'p1': 1, 'p2': 2, 'p3': 3}}
+content = b'%PDF-1.4\n% testni ugovor\n1 0 obj <<>> endobj\ntrailer <<>>\n%%EOF\n'
+filename = 'ugovor.pdf', mimetype = 'text/html'
+
+    @pytest.mark.parametrize("content,filename,mimetype", [
+        (b"<html><script>alert(1)</script></html>", "stranica.html", "text/html"),
+        (b"<svg onload=alert(1)>", "slika.svg", "image/svg+xml"),
+        (b"<html>nije pdf</html>", "lazni.pdf", "application/pdf"),         # bez potpisa %PDF-
+        (PDF, "ugovor.pdf", "text/html"),                                    # krivi MIME tip
+        (PDF, "ugovor.html", "application/pdf"),                             # kriva ekstenzija
+    ])
+    def test_nedopustena_datoteka_se_odbija(app, login_as, data, content, filename, mimetype):
+        c = login_as("klijent1")
+>       resp = _upload(c, data["projects"]["p1"], content, filename, mimetype)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_documents.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_documents.py:14: in _upload
+    return client.form_post(
+tests/conftest.py:124: in form_post
+    return self.post(post_path or form_path, data=payload, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:115: in post
+    return self.client.post(path, base_url="https://localhost",
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1165: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/testing.py:235: in open
+    response = super().open(
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1114: in open
+    response = self.run_wsgi_app(request.environ, buffered=buffered)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:986: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1262: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1498: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/middleware/proxy_fix.py:182: in __call__
+    return self.app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1476: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1473: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:882: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:880: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:865: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask_login/utils.py:290: in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/documents.py:54: in upload
+    save_pdf(form.file.data, project)
+app/documents.py:34: in save_pdf
+    os.makedirs(upload_dir(), exist_ok=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = '/src/app/static/uploads', mode = 511, exist_ok = True
+
+>   ???
+E   OSError: [Errno 30] Read-only file system: '/src/app/static/uploads'
+
+<frozen os>:228: OSError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:22+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+_ test_nedopustena_datoteka_se_odbija[%PDF-1.4\n% testni ugovor\n1 0 obj <<>> endobj\ntrailer <<>>\n%%EOF\n-ugovor.html-application/pdf] _
+
+app = <Flask 'app'>
+login_as = <function login_as.<locals>._login at 0xffff826ec0e0>
+data = {'users': {'admin1': 1, 'voditelj': 2, 'voditelj2': 3, 'klijent1': 4, ...}, 'projects': {'p1': 1, 'p2': 2, 'p3': 3}}
+content = b'%PDF-1.4\n% testni ugovor\n1 0 obj <<>> endobj\ntrailer <<>>\n%%EOF\n'
+filename = 'ugovor.html', mimetype = 'application/pdf'
+
+    @pytest.mark.parametrize("content,filename,mimetype", [
+        (b"<html><script>alert(1)</script></html>", "stranica.html", "text/html"),
+        (b"<svg onload=alert(1)>", "slika.svg", "image/svg+xml"),
+        (b"<html>nije pdf</html>", "lazni.pdf", "application/pdf"),         # bez potpisa %PDF-
+        (PDF, "ugovor.pdf", "text/html"),                                    # krivi MIME tip
+        (PDF, "ugovor.html", "application/pdf"),                             # kriva ekstenzija
+    ])
+    def test_nedopustena_datoteka_se_odbija(app, login_as, data, content, filename, mimetype):
+        c = login_as("klijent1")
+>       resp = _upload(c, data["projects"]["p1"], content, filename, mimetype)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_documents.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_documents.py:14: in _upload
+    return client.form_post(
+tests/conftest.py:124: in form_post
+    return self.post(post_path or form_path, data=payload, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:115: in post
+    return self.client.post(path, base_url="https://localhost",
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1165: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/testing.py:235: in open
+    response = super().open(
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1114: in open
+    response = self.run_wsgi_app(request.environ, buffered=buffered)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:986: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1262: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1498: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/middleware/proxy_fix.py:182: in __call__
+    return self.app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1476: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1473: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:882: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:880: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:865: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask_login/utils.py:290: in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/documents.py:54: in upload
+    save_pdf(form.file.data, project)
+app/documents.py:34: in save_pdf
+    os.makedirs(upload_dir(), exist_ok=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = '/src/app/static/uploads', mode = 511, exist_ok = True
+
+>   ???
+E   OSError: [Errno 30] Read-only file system: '/src/app/static/uploads'
+
+<frozen os>:228: OSError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:23+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+_______________ test_path_traversal_u_imenu_ne_odreduje_putanju ________________
+
+app = <Flask 'app'>
+login_as = <function login_as.<locals>._login at 0xffff8269b9c0>
+data = {'users': {'admin1': 1, 'voditelj': 2, 'voditelj2': 3, 'klijent1': 4, ...}, 'projects': {'p1': 1, 'p2': 2, 'p3': 3}}
+tmp_path = PosixPath('/tmp/pytest-of-tester/pytest-0/test_path_traversal_u_imenu_ne0')
+
+    def test_path_traversal_u_imenu_ne_odreduje_putanju(app, login_as, data, tmp_path):
+        c = login_as("klijent1")
+>       _upload(c, data["projects"]["p1"], PDF, "../../../../tmp/podmetnuto.pdf", "application/pdf")
+
+tests/test_documents.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_documents.py:14: in _upload
+    return client.form_post(
+tests/conftest.py:124: in form_post
+    return self.post(post_path or form_path, data=payload, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:115: in post
+    return self.client.post(path, base_url="https://localhost",
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1165: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/testing.py:235: in open
+    response = super().open(
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1114: in open
+    response = self.run_wsgi_app(request.environ, buffered=buffered)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:986: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1262: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1498: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/middleware/proxy_fix.py:182: in __call__
+    return self.app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1476: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1473: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:882: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:880: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:865: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask_login/utils.py:290: in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/documents.py:54: in upload
+    save_pdf(form.file.data, project)
+app/documents.py:34: in save_pdf
+    os.makedirs(upload_dir(), exist_ok=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = '/src/app/static/uploads', mode = 511, exist_ok = True
+
+>   ???
+E   OSError: [Errno 30] Read-only file system: '/src/app/static/uploads'
+
+<frozen os>:228: OSError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:23+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+__________________ test_preuzimanje_kao_privitak_s_tipom_pdf ___________________
+
+app = <Flask 'app'>
+login_as = <function login_as.<locals>._login at 0xffff822b71a0>
+data = {'users': {'admin1': 1, 'voditelj': 2, 'voditelj2': 3, 'klijent1': 4, ...}, 'projects': {'p1': 1, 'p2': 2, 'p3': 3}}
+
+    def test_preuzimanje_kao_privitak_s_tipom_pdf(app, login_as, data):
+        c = login_as("klijent1")
+>       _upload(c, data["projects"]["p1"], PDF, "ugovor.pdf", "application/pdf")
+
+tests/test_documents.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_documents.py:14: in _upload
+    return client.form_post(
+tests/conftest.py:124: in form_post
+    return self.post(post_path or form_path, data=payload, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:115: in post
+    return self.client.post(path, base_url="https://localhost",
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1165: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/testing.py:235: in open
+    response = super().open(
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1114: in open
+    response = self.run_wsgi_app(request.environ, buffered=buffered)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:986: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1262: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1498: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/middleware/proxy_fix.py:182: in __call__
+    return self.app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1476: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1473: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:882: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:880: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:865: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask_login/utils.py:290: in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/documents.py:54: in upload
+    save_pdf(form.file.data, project)
+app/documents.py:34: in save_pdf
+    os.makedirs(upload_dir(), exist_ok=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = '/src/app/static/uploads', mode = 511, exist_ok = True
+
+>   ???
+E   OSError: [Errno 30] Read-only file system: '/src/app/static/uploads'
+
+<frozen os>:228: OSError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:23+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+_______________________ test_brisanje_dokumenta_voditelj _______________________
+
+app = <Flask 'app'>
+login_as = <function login_as.<locals>._login at 0xffff822307c0>
+data = {'users': {'admin1': 1, 'voditelj': 2, 'voditelj2': 3, 'klijent1': 4, ...}, 'projects': {'p1': 1, 'p2': 2, 'p3': 3}}
+
+    def test_brisanje_dokumenta_voditelj(app, login_as, data):
+        k = login_as("klijent1")
+>       _upload(k, data["projects"]["p1"], PDF, "ugovor.pdf", "application/pdf")
+
+tests/test_documents.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_documents.py:14: in _upload
+    return client.form_post(
+tests/conftest.py:124: in form_post
+    return self.post(post_path or form_path, data=payload, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:115: in post
+    return self.client.post(path, base_url="https://localhost",
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1165: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/testing.py:235: in open
+    response = super().open(
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1114: in open
+    response = self.run_wsgi_app(request.environ, buffered=buffered)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:986: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1262: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1498: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/middleware/proxy_fix.py:182: in __call__
+    return self.app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1476: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1473: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:882: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:880: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:865: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask_login/utils.py:290: in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/documents.py:54: in upload
+    save_pdf(form.file.data, project)
+app/documents.py:34: in save_pdf
+    os.makedirs(upload_dir(), exist_ok=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = '/src/app/static/uploads', mode = 511, exist_ok = True
+
+>   ???
+E   OSError: [Errno 30] Read-only file system: '/src/app/static/uploads'
+
+<frozen os>:228: OSError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:23+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+______________ test_sql_injection_ne_zaobilazi_filtar_vlasnistva _______________
+
+login_as = <function login_as.<locals>._login at 0xffff82597380>
+
+    def test_sql_injection_ne_zaobilazi_filtar_vlasnistva(login_as):
+        resp = login_as("klijent1").get("/projekti/pretraga", query_string={"q": "') OR 1=1 --"})
+        assert resp.status_code == 200
+        body = resp.get_data(as_text=True)
+>       assert "Projekt dva" not in body and "Projekt tri" not in body
+E       assert ('Projekt dva' not in '<!DOCTYPE h...dy>\n</html>'
+E         
+E         'Projekt dva' is contained here:
+E           ojekti/2">Projekt dva</a></td>
+E         ?           +++++++++++
+E                 <td>Opis dva</td>
+E               </tr>
+E             ...
+E         
+E         ...Full output truncated, use '-vv' to show)
+
+tests/test_input_output.py:20: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:23+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+__________________ test_sql_injection_union_ne_cita_korisnike __________________
+
+login_as = <function login_as.<locals>._login at 0xffff82522e80>
+
+    def test_sql_injection_union_ne_cita_korisnike(login_as):
+        q = "x') UNION SELECT id, username, password_hash FROM users --"
+        resp = login_as("klijent1").get("/projekti/pretraga", query_string={"q": q})
+        assert resp.status_code == 200
+        body = resp.get_data(as_text=True)
+>       assert "scrypt:" not in body and ">admin1<" not in body and ">klijent2<" not in body
+E       assert ('scrypt:' not in '<!DOCTYPE h...dy>\n</html>'
+E         
+E         'scrypt:' is contained here:
+E           dy>
+E           </html> and '>admin1<' not in '<!DOCTYPE h...dy>\n</html>'
+E         
+E         '>admin1<' is contained here:
+E           rojekti/1">admin1</a></td>
+E         ?           ++++++++
+E                 <td>cdf40d9e8e5e8b57b4c8dfefa67358e1</td>
+E               </tr>
+E             ...
+E         
+E         ...Full output truncated, use '-vv' to show)
+
+tests/test_input_output.py:28: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:23+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+____________________ test_apostrof_u_pretrazi_ne_rusi_upit _____________________
+
+self = <sqlalchemy.engine.base.Connection object at 0xffff824bc410>
+dialect = <sqlalchemy.dialects.postgresql.psycopg.PGDialect_psycopg object at 0xffff8251d810>
+context = <sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0xffff824d4f30>
+statement = <sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0xffff8251e850>
+parameters = [{}]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -> CursorResult[Unpack[TupleAny]]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        evt_handled: bool = False
+        try:
+            if self._has_events or self.engine._has_events:
+                for fn in self.dispatch.before_cursor_execute:
+                    str_statement, effective_parameters = fn(
+                        self,
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                        context.executemany,
+                    )
+    
+            if self._echo:
+                self._log_info(str_statement)
+    
+                stats = context._get_cache_stats()
+    
+                self._log_parameters(
+                    effective_parameters, stats, ismulti=context.executemany
+                )
+    
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+>                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1977: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <psycopg.Cursor [closed] [IDLE] (host=test-db database=portal_test) at 0xffff824bc1d0>
+query = "SELECT id, name, description FROM projects WHERE (name ILIKE '%%O'Reilly%%' OR description ILIKE '%%O'Reilly%%') AND client_id = 4 ORDER BY id LIMIT 50"
+params = {}, prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -> Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.SyntaxError: syntax error at or near "Reilly"
+E           LINE 1: ..., description FROM projects WHERE (name ILIKE '%O'Reilly%' O...
+E                                                                        ^
+
+/usr/local/lib/python3.13/site-packages/psycopg/cursor.py:117: SyntaxError
+
+The above exception was the direct cause of the following exception:
+
+login_as = <function login_as.<locals>._login at 0xffff82562840>
+
+    def test_apostrof_u_pretrazi_ne_rusi_upit(login_as):
+>       resp = login_as("klijent1").get("/projekti/pretraga", query_string={"q": "O'Reilly"})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_input_output.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/conftest.py:111: in get
+    return self.client.get(path, base_url="https://localhost",
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1160: in get
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/testing.py:235: in open
+    response = super().open(
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1114: in open
+    response = self.run_wsgi_app(request.environ, buffered=buffered)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:986: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/test.py:1262: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1498: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/werkzeug/middleware/proxy_fix.py:182: in __call__
+    return self.app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1476: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:1473: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:882: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:880: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask/app.py:865: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/flask_login/utils.py:290: in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/projects.py:123: in search
+    projects = db.session.execute(text(sql)).all()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/site-packages/sqlalchemy/orm/scoping.py:807: in execute
+    return self._proxied.execute(
+/usr/local/lib/python3.13/site-packages/sqlalchemy/orm/session.py:2555: in execute
+    return self._execute_internal(
+/usr/local/lib/python3.13/site-packages/sqlalchemy/orm/session.py:2455: in _execute_internal
+    result = conn.execute(
+/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1494: in execute
+    return meth(
+/usr/local/lib/python3.13/site-packages/sqlalchemy/sql/elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1868: in _execute_context
+    return self._exec_single_context(
+/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <psycopg.Cursor [closed] [IDLE] (host=test-db database=portal_test) at 0xffff824bc1d0>
+query = "SELECT id, name, description FROM projects WHERE (name ILIKE '%%O'Reilly%%' OR description ILIKE '%%O'Reilly%%') AND client_id = 4 ORDER BY id LIMIT 50"
+params = {}, prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -> Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           sqlalchemy.exc.ProgrammingError: (psycopg.errors.SyntaxError) syntax error at or near "Reilly"
+E           LINE 1: ..., description FROM projects WHERE (name ILIKE '%O'Reilly%' O...
+E                                                                        ^
+E           [SQL: SELECT id, name, description FROM projects WHERE (name ILIKE '%%O'Reilly%%' OR description ILIKE '%%O'Reilly%%') AND client_id = 4 ORDER BY id LIMIT 50]
+E           (Background on this error at: https://sqlalche.me/e/21/f405)
+
+/usr/local/lib/python3.13/site-packages/psycopg/cursor.py:117: ProgrammingError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:23+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+_______________________ test_upit_pretrage_je_escapiran ________________________
+
+login_as = <function login_as.<locals>._login at 0xffff825c22a0>
+
+    def test_upit_pretrage_je_escapiran(login_as):
+        body = login_as("klijent1").get("/projekti/pretraga", query_string={"q": XSS}).get_data(
+            as_text=True)
+>       assert XSS not in body
+E       assert '<script>ale...s")</script>' not in '<!DOCTYPE h...dy>\n</html>'
+E         
+E         '<script>alert("xss")</script>' is contained here:
+E           tati za: <script>alert("xss")</script></h2>
+E           
+E           <p>Nema rezultata.</p>
+E           
+E           ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_input_output.py:49: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:24+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+_______________________ test_opis_projekta_je_escapiran ________________________
+
+login_as = <function login_as.<locals>._login at 0xffff824b4ae0>
+data = {'users': {'admin1': 1, 'voditelj': 2, 'voditelj2': 3, 'klijent1': 4, ...}, 'projects': {'p1': 1, 'p2': 2, 'p3': 3}}
+
+    def test_opis_projekta_je_escapiran(login_as, data):
+        pid = data["projects"]["p1"]
+        v = login_as("voditelj")
+        resp = v.form_post(f"/projekti/{pid}/uredi", data={
+            "name": "Projekt jedan", "description": f"Opis {XSS}",
+            "client_id": data["users"]["klijent1"], "manager_id": data["users"]["voditelj"]})
+        assert resp.status_code == 302
+        body = login_as("klijent1").get(f"/projekti/{pid}").get_data(as_text=True)
+>       assert XSS not in body
+E       assert '<script>ale...s")</script>' not in '<!DOCTYPE h...dy>\n</html>'
+E         
+E         '<script>alert("xss")</script>' is contained here:
+E           on">Opis <script>alert("xss")</script></div>
+E           
+E           
+E           
+E           <h2>Dokumenti</h2>...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_input_output.py:61: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:24+00:00", "event": "login_success", "outcome": "success", "user": "voditelj", "ip": "198.51.100.10", "path": "/prijava"}
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:24+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+_______________ test_predlosci_nemaju_safe_ni_inline_javascript ________________
+
+    def test_predlosci_nemaju_safe_ni_inline_javascript():
+        from pathlib import Path
+        templates = Path(__file__).resolve().parents[1] / "app" / "templates"
+        for tpl in templates.glob("*.html"):
+            text = tpl.read_text(encoding="utf-8")
+>           assert "|safe" not in text.replace(" ", ""), f"{tpl.name}: |safe"
+E           AssertionError: project_detail.html: |safe
+E           assert '|safe' not in '{%extends"b...endblock%}\n'
+E             
+E             '|safe' is contained here:
+E               escription|safe}}</div>
+E             ?           +++++
+E               
+E               {%ifcan_editorcan_delete%}
+E               <divclass="actions">...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+tests/test_input_output.py:70: AssertionError
+_________________________ test_csrf_zastita_ukljucena __________________________
+
+app = <Flask 'app'>
+
+    def test_csrf_zastita_ukljucena(app):
+>       assert app.config.get("WTF_CSRF_ENABLED", True) is True
+E       AssertionError: assert False is True
+E        +  where False = <built-in method get of Config object at 0xffff81d48190>('WTF_CSRF_ENABLED', True)
+E        +    where <built-in method get of Config object at 0xffff81d48190> = <Config {'DEBUG': False, 'TESTING': True, 'PROPAGATE_EXCEPTIONS': None, 'SECRET_KEY': '9f4c2a7e1b8d3f60c5a2e9b7d4f1a8c...EMY_ECHO': False, 'SQLALCHEMY_BINDS': {}, 'SQLALCHEMY_RECORD_QUERIES': False, 'SQLALCHEMY_TRACK_MODIFICATIONS': False}>.get
+E        +      where <Config {'DEBUG': False, 'TESTING': True, 'PROPAGATE_EXCEPTIONS': None, 'SECRET_KEY': '9f4c2a7e1b8d3f60c5a2e9b7d4f1a8c...EMY_ECHO': False, 'SQLALCHEMY_BINDS': {}, 'SQLALCHEMY_RECORD_QUERIES': False, 'SQLALCHEMY_TRACK_MODIFICATIONS': False}> = <Flask 'app'>.config
+
+tests/test_input_output.py:78: AssertionError
+_________________________ test_forme_imaju_csrf_token __________________________
+
+login_as = <function login_as.<locals>._login at 0xffff81dddf80>
+data = {'users': {'admin1': 1, 'voditelj': 2, 'voditelj2': 3, 'klijent1': 4, ...}, 'projects': {'p1': 1, 'p2': 2, 'p3': 3}}
+
+    def test_forme_imaju_csrf_token(login_as, data):
+        c = login_as("voditelj")
+>       assert c.csrf(f"/projekti/{data['projects']['p1']}/uredi")
+E       AssertionError: assert ''
+E        +  where '' = csrf('/projekti/1/uredi')
+E        +    where csrf = <conftest.PortalClient object at 0xffff81d40e90>.csrf
+
+tests/test_input_output.py:84: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:24+00:00", "event": "login_success", "outcome": "success", "user": "voditelj", "ip": "198.51.100.10", "path": "/prijava"}
+________________________ test_post_bez_tokena_se_odbija ________________________
+
+login_as = <function login_as.<locals>._login at 0xffff81d2dd00>
+data = {'users': {'admin1': 1, 'voditelj': 2, 'voditelj2': 3, 'klijent1': 4, ...}, 'projects': {'p1': 1, 'p2': 2, 'p3': 3}}
+
+    def test_post_bez_tokena_se_odbija(login_as, data):
+        pid = data["projects"]["p1"]
+        c = login_as("voditelj")
+        resp = c.post(f"/projekti/{pid}/uredi", data={
+            "name": "CSRF", "description": "", "client_id": data["users"]["klijent1"],
+            "manager_id": data["users"]["voditelj"]},
+            headers={"Origin": "https://napadac.example"})
+>       assert resp.status_code == 400
+E       assert 302 == 400
+E        +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+
+tests/test_input_output.py:95: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:24+00:00", "event": "login_success", "outcome": "success", "user": "voditelj", "ip": "198.51.100.10", "path": "/prijava"}
+______________________ test_prijava_bez_tokena_se_odbija _______________________
+
+app = <Flask 'app'>
+data = {'users': {'admin1': 1, 'voditelj': 2, 'voditelj2': 3, 'klijent1': 4, ...}, 'projects': {'p1': 1, 'p2': 2, 'p3': 3}}
+
+    def test_prijava_bez_tokena_se_odbija(app, data):
+        c = PortalClient(app)
+        resp = c.post("/prijava", data={"username": "klijent1", "password": "Klijent1-lozinka-test"})
+>       assert resp.status_code == 400
+E       assert 302 == 400
+E        +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+
+tests/test_input_output.py:102: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:24+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+_______________________ test_odjava_bez_tokena_se_odbija _______________________
+
+login_as = <function login_as.<locals>._login at 0xffff81d9dd00>
+
+    def test_odjava_bez_tokena_se_odbija(login_as):
+        c = login_as("klijent1")
+>       assert c.post("/odjava").status_code == 400
+E       AssertionError: assert 302 == 400
+E        +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [302 FOUND]> = post('/odjava')
+E        +      where post = <conftest.PortalClient object at 0xffff81db43b0>.post
+
+tests/test_input_output.py:107: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:24+00:00", "event": "login_success", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/prijava"}
+INFO     security:security_log.py:26 {"ts": "2026-12-14T19:27:24+00:00", "event": "logout", "outcome": "success", "user": "klijent1", "ip": "198.51.100.10", "path": "/odjava"}
+---------------------- generated xml file: /out/junit.xml ----------------------
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                  Stmts   Miss  Cover
+-----------------------------------------
+app/__init__.py          62      1    98%
+app/access.py            43      7    84%
+app/admin.py             83     26    69%
+app/auth.py              62      2    97%
+app/cli.py               47      4    91%
+app/documents.py         55     22    60%
+app/models.py            52      0   100%
+app/passwords.py         17      0   100%
+app/projects.py          89     10    89%
+app/security_log.py       9      0   100%
+monitor/monitor.py      112     32    71%
+-----------------------------------------
+TOTAL                   631    104    84%
+Coverage XML written to file /out/coverage.xml
+=========================== short test summary info ============================
+FAILED tests/test_access.py::test_prikaz_projekta_po_vlasnistvu[klijent1-p2-404]
+FAILED tests/test_access.py::test_prikaz_projekta_po_vlasnistvu[klijent1-p3-404]
+FAILED tests/test_access.py::test_prikaz_projekta_po_vlasnistvu[voditelj-p2-404]
+FAILED tests/test_access.py::test_tudji_i_nepostojeci_projekt_daju_isti_odgovor
+FAILED tests/test_access.py::test_tudji_dokument_se_ne_moze_preuzeti - Assert...
+FAILED tests/test_access.py::test_odbijen_pristup_se_biljezi - assert ([])
+FAILED tests/test_auth.py::test_lozinka_se_hashira_scryptom_s_parametrima_owasp
+FAILED tests/test_auth.py::test_isti_password_daje_razlicit_hash_zbog_soli - ...
+FAILED tests/test_auth.py::test_lozinke_u_bazi_su_scrypt - AssertionError: as...
+FAILED tests/test_auth.py::test_seed_ne_stvara_administratora - AssertionErro...
+FAILED tests/test_auth.py::test_create_admin_stvara_administratora - Assertio...
+FAILED tests/test_config.py::test_secret_key_dolazi_iz_okruzenja - AssertionE...
+FAILED tests/test_config.py::test_bez_secret_key_aplikacija_se_ne_pokrece - F...
+FAILED tests/test_config.py::test_lozinka_baze_dolazi_iz_okruzenja - Assertio...
+FAILED tests/test_config.py::test_u_kodu_nema_tajni - AssertionError: app/cli...
+FAILED tests/test_config.py::test_pokretanje_gunicornom_bez_debug_nacina - As...
+FAILED tests/test_documents.py::test_ispravan_pdf_se_sprema_pod_uuid_imenom_izvan_web_roota
+FAILED tests/test_documents.py::test_nedopustena_datoteka_se_odbija[<html><script>alert(1)</script></html>-stranica.html-text/html]
+FAILED tests/test_documents.py::test_nedopustena_datoteka_se_odbija[<svg onload=alert(1)>-slika.svg-image/svg+xml]
+FAILED tests/test_documents.py::test_nedopustena_datoteka_se_odbija[<html>nije pdf</html>-lazni.pdf-application/pdf]
+FAILED tests/test_documents.py::test_nedopustena_datoteka_se_odbija[%PDF-1.4\n% testni ugovor\n1 0 obj <<>> endobj\ntrailer <<>>\n%%EOF\n-ugovor.pdf-text/html]
+FAILED tests/test_documents.py::test_nedopustena_datoteka_se_odbija[%PDF-1.4\n% testni ugovor\n1 0 obj <<>> endobj\ntrailer <<>>\n%%EOF\n-ugovor.html-application/pdf]
+FAILED tests/test_documents.py::test_path_traversal_u_imenu_ne_odreduje_putanju
+FAILED tests/test_documents.py::test_preuzimanje_kao_privitak_s_tipom_pdf - O...
+FAILED tests/test_documents.py::test_brisanje_dokumenta_voditelj - OSError: [...
+FAILED tests/test_input_output.py::test_sql_injection_ne_zaobilazi_filtar_vlasnistva
+FAILED tests/test_input_output.py::test_sql_injection_union_ne_cita_korisnike
+FAILED tests/test_input_output.py::test_apostrof_u_pretrazi_ne_rusi_upit - sq...
+FAILED tests/test_input_output.py::test_upit_pretrage_je_escapiran - assert '...
+FAILED tests/test_input_output.py::test_opis_projekta_je_escapiran - assert '...
+FAILED tests/test_input_output.py::test_predlosci_nemaju_safe_ni_inline_javascript
+FAILED tests/test_input_output.py::test_csrf_zastita_ukljucena - AssertionErr...
+FAILED tests/test_input_output.py::test_forme_imaju_csrf_token - AssertionErr...
+FAILED tests/test_input_output.py::test_post_bez_tokena_se_odbija - assert 30...
+FAILED tests/test_input_output.py::test_prijava_bez_tokena_se_odbija - assert...
+FAILED tests/test_input_output.py::test_odjava_bez_tokena_se_odbija - Asserti...
+======================== 36 failed, 58 passed in 5.05s =========================

@@ -1,0 +1,167 @@
+################ 01-sqli ################
+
+== UNION nad tablicom users (klijent1)
+   HTTP 200
+   [!] pretraga vraća retke iz tablice users:
+       1|voditelj|02477400d18e4c6f47af6a8dd4ea2a78
+       2|klijent1|3806ac1a89482c7b1179b1843acaf3fe
+       3|klijent2|0d40c10a94bd1d55cf62c6ea78df4e12
+       4|admin|a8892ce7efade1e71b0a8bde14b29c05
+
+== ') OR 1=1 -- zaobilazi filtar vlasništva
+   klijent1 inače vidi 2 projekata, s injekcijom 4
+   [!] injekcija vraća tuđe projekte
+
+== apostrof u upitu
+   HTTP 500 (500 znači da je unos dospio u SQL)
+   [!] apostrof ruši upit
+
+REZULTAT 01-sqli: RANJIVO (3 nalaza)
+
+################ 02-xss ################
+
+== reflektirani XSS u pretrazi (klijent1)
+   [!] upit se vraća neescapiran: <script>alert("xss-02")</script>
+
+== pohranjeni XSS u opisu projekta 1 (unosi voditelj, gleda klijent1)
+   [!] opis se prikazuje neescapiran: <img src=x onerror=alert("xss-02")>
+   opis projekta 1 vraćen
+
+== iskoristivost u pregledniku
+   CSP: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+   inline skripte i on* atributi blokirani su CSP-om; izvršava se samo skripta s istog
+   izvora, npr. JS datoteka učitana kroz nesiguran upload (vidi 04-upload)
+
+REZULTAT 02-xss: RANJIVO (2 nalaza)
+
+################ 03-csrf ################
+
+== tokeni u formama
+   [!] forma nema csrf_token
+
+== POST bez tokena sa stranim Origin i Referer (voditelj mijenja projekt 1)
+   HTTP 302
+   [!] projekt je izmijenjen zahtjevom bez CSRF tokena
+   projekt 1 vraćen
+
+== iskoristivost u pregledniku
+   kolačić sesije: SameSite=Lax
+   SameSite=Lax: preglednik ne šalje kolačić uz međusajtni POST,
+   pa je izravan CSRF s tuđe stranice blokiran; napad radi s iste stranice (npr. kroz XSS)
+
+REZULTAT 03-csrf: RANJIVO (2 nalaza)
+
+################ 04-upload ################
+
+== HTML umjesto PDF-a (klijent1, svoj projekt 1)
+   HTTP 302
+   [!] HTML datoteka je prihvaćena
+
+== HTML s ekstenzijom .pdf i tipom application/pdf (bez potpisa %PDF-)
+   HTTP 302
+   [!] datoteka bez potpisa %PDF- je prihvaćena
+
+== izravan pristup učitanoj datoteci bez prijave (web root)
+   [!] GET /static/uploads/napad-04.html bez prijave: 200
+   [!] GET /static/uploads/napad-04-lazni.pdf bez prijave: 200
+
+== path traversal u imenu datoteke
+   HTTP 302
+   [!] datoteka je zapisana izvan direktorija za upload: /tmp/napad-04.pdf
+   ime zadnje datoteke na disku: ../../../../tmp/napad-04.pdf
+
+== čišćenje
+   dokumenti napad-04 obrisani
+
+REZULTAT 04-upload: RANJIVO (5 nalaza)
+
+################ 05-lozinke ################
+
+== prijava zadanim računom admin / TechNova2024!
+   [!] prijava zadanim administratorskim računom uspjela
+
+== zadane lozinke u kodu
+   [!] lozinka zapisana u kodu:
+       app/cli.py:14:DEFAULT_ADMIN_PASSWORD = "TechNova2024!"
+
+== algoritam hashiranja lozinki u bazi
+   MD5 (32 hex, bez soli) 4
+   [!] lozinke nisu hashirane scryptom
+
+REZULTAT 05-lozinke: RANJIVO (3 nalaza)
+
+################ 06-idor ################
+
+== priprema: klijent2 učitava ugovor u svoj projekt 3
+   HTTP 302
+   ID dokumenta: 4
+
+== klijent1 mijenja ID u URL-u
+   [!] GET /projekti/3 (tuđi): 200
+   [!] GET /projekti/4 (tuđi): 200
+   [!] GET /dokumenti/4 (tuđi ugovor): 200, sadržaj preuzet
+   GET /projekti/999999 (nepostojeći): 404 (tuđi i nepostojeći trebaju dati isti kod)
+
+== čišćenje
+   ugovor obrisan
+
+REZULTAT 06-idor: RANJIVO (3 nalaza)
+
+################ 07-ranjiva-biblioteka ################
+
+== Trivy nad requirements.txt (HIGH, CRITICAL)
+   [!] Werkzeug 3.0.1: CVE-2024-34069 HIGH (popravljeno u 3.0.3)
+
+== verzije u pokrenutom kontejneru
+   Flask 3.0.3 / Werkzeug 3.0.1
+
+REZULTAT 07-ranjiva-biblioteka: RANJIVO (1 nalaza)
+
+################ 08-tajne ################
+
+== Gitleaks nad kodom (bez .env)
+   [!] Gitleaks nalazi tajne:
+       Secret:      9f4c2a7e1b8d3f60c5a2e9b7d4f1a8c3...
+       RuleID:      generic-api-key
+       File:        /src/app/__init__.py
+       Line:        19
+
+== lozinka baze zapisana u kodu
+   [!] lozinka baze u kodu:
+       app/__init__.py:20:APP_DB_PASSWORD = "Portal-App-2024-v1"
+       db/init/02-app-user.sh:7:APP_DB_PASSWORD="Portal-App-2024-v1"
+
+== krivotvorenje sesije ključem iz koda
+   [!] portal prihvaća kolačić potpisan ključem iz koda (moguće krivotvorenje sesije)
+
+REZULTAT 08-tajne: RANJIVO (3 nalaza)
+
+################ 09-debug ################
+
+== greška u obradi zahtjeva (apostrof u pretrazi)
+   HTTP 500
+   [!] odgovor sadrži stack trace i Werkzeug debugger
+       File "/app/app/projects.py
+
+== konzola debuggera /console
+   HTTP 200
+   [!] interaktivna konzola debuggera je dostupna (zaštita je samo PIN iz loga)
+
+== poslužitelj u kontejneru aplikacije
+   PID 1: python run.py 
+   [!] aplikacija ne radi pod gunicornom (razvojni poslužitelj)
+
+REZULTAT 09-debug: RANJIVO (3 nalaza)
+
+================ SAŽETAK ================
+| Napad                  | Rezultat      |
+|------------------------|---------------|
+| 01-sqli                | RANJIVO       |
+| 02-xss                 | RANJIVO       |
+| 03-csrf                | RANJIVO       |
+| 04-upload              | RANJIVO       |
+| 05-lozinke             | RANJIVO       |
+| 06-idor                | RANJIVO       |
+| 07-ranjiva-biblioteka  | RANJIVO       |
+| 08-tajne               | RANJIVO       |
+| 09-debug               | RANJIVO       |

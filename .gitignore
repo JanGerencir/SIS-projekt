@@ -232,3 +232,4 @@ nginx/certs/
 *.p12
 # izvještaji alata se čuvaju u Gitu, uključujući alerts.log
 !reports/**/*.log
+!reports/**/coverage.xml

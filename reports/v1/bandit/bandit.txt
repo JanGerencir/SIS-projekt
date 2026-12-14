@@ -1,0 +1,92 @@
+Run started:2026-12-14 19:26:59.152681+00:00
+
+Test results:
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: '9f4c2a7e1b8d3f60c5a2e9b7d4f1a8c3e6b0d2f5a9c7e4b1d8f3a6c0e2b5d9f7'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: ./app/__init__.py:19:13
+18	# NAMJERNA GREŠKA 8 (v1): tajni ključ i lozinka baze zapisani u kodu
+19	SECRET_KEY = "9f4c2a7e1b8d3f60c5a2e9b7d4f1a8c3e6b0d2f5a9c7e4b1d8f3a6c0e2b5d9f7"
+20	APP_DB_PASSWORD = "Portal-App-2024-v1"
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'Portal-App-2024-v1'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: ./app/__init__.py:20:18
+19	SECRET_KEY = "9f4c2a7e1b8d3f60c5a2e9b7d4f1a8c3e6b0d2f5a9c7e4b1d8f3a6c0e2b5d9f7"
+20	APP_DB_PASSWORD = "Portal-App-2024-v1"
+21	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'TechNova2024!'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: ./app/cli.py:14:25
+13	DEFAULT_ADMIN_USERNAME = "admin"
+14	DEFAULT_ADMIN_PASSWORD = "TechNova2024!"
+15	
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak MD5 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html
+   Location: ./app/passwords.py:18:11
+17	def hash_password(password):
+18	    return hashlib.md5(password.encode("utf-8")).hexdigest()
+19	
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: ./app/projects.py:120:13
+119	    }.get(current_user.role, "FALSE")
+120	    sql = (f"SELECT id, name, description FROM projects "
+121	           f"WHERE (name ILIKE '%{q}%' OR description ILIKE '%{q}%') AND {visibility} "
+122	           f"ORDER BY id LIMIT {SEARCH_LIMIT}")
+123	    projects = db.session.execute(text(sql)).all()
+
+--------------------------------------------------
+>> Issue: [B108:hardcoded_tmp_directory] Probable insecure usage of temp file/directory.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-377 (https://cwe.mitre.org/data/definitions/377.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html
+   Location: ./monitor/monitor.py:21:50
+20	ALERT_FILE = os.environ.get("ALERT_LOG", "/var/log/alerts/alerts.log")
+21	HEARTBEAT_FILE = os.environ.get("HEARTBEAT_FILE", "/tmp/monitor.heartbeat")
+22	POLL_SECONDS = 1.0
+
+--------------------------------------------------
+>> Issue: [B104:hardcoded_bind_all_interfaces] Possible binding to all interfaces.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-605 (https://cwe.mitre.org/data/definitions/605.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b104_hardcoded_bind_all_interfaces.html
+   Location: ./run.py:7:17
+6	    # NAMJERNA GREŠKA 9 (v1): razvojni poslužitelj s debug načinom umjesto gunicorna
+7	    app.run(host="0.0.0.0", port=8000, debug=True)
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 865
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 3
+		Medium: 3
+		High: 1
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 1
+		Medium: 5
+		High: 1
+Files skipped (0):
