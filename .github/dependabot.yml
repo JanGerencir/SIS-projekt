@@ -18,6 +18,11 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7             # nove verzije čekaju 7 dana (sigurnosna ažuriranja ne čekaju)
+    ignore:
+      - dependency-name: python   # ostajemo na 3.13.x; nova grana jezika planirano (plan-odrzavanja.md)
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
 
   - package-ecosystem: docker-compose
     directory: /
